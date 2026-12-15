@@ -1,0 +1,18 @@
+# The evidence network: relations between actors you already know, with their source.
+# Empty to start with; the scanner adds an edge whenever a signal states a relation and
+# quotes it. Endpoints are entity slugs from entities.yaml; read "a <relation> b".
+#
+# edges:
+#   - {a: ministerium-y, b: beispiel-ev, relation: funding, confidence: high,
+#      evidence_de: "Förderhinweis auf der Website des Trägers."}
+#   # relation: funding | commissioning | membership | coordination | supervision |
+#   #           cooperation | consultation | transfer
+# forums:      # standing bodies, with what is publicly known about how they work
+#   - {slug: fachbeirat, convener_de: "Geschäftsstelle bei …", attendance_visible: false,
+#      public_minutes: true, treatment_de: "Wie der Scanner dieses Gremium liest."}
+# gaps:        # what you could not establish (kind: missing_edge | not_found | interview)
+#   - {kind: missing_edge, title_de: "…", detail_de: "…", actors: [beispiel-ev, fachbeirat]}
+
+edges: []
+forums: []
+gaps: []

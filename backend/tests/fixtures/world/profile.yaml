@@ -1,0 +1,277 @@
+# The test suite's own scanner: a made-up county and its social services. It exists so the
+# tests have a complete world to run against. It is not a template for a real scanner;
+# start from data/ in the repository root instead.
+
+scanner:
+  name: Horizont-Scanner Landkreis Moosbach
+  region: Landkreis Moosbach
+  subtitle: "Soziale Versorgung im Landkreis: was sich bewegt, wer mit wem, welche Fristen kommen"
+  subject: SOCIAL PROVISION in Landkreis Moosbach, Upper Bavaria
+  focus: Landkreis Moosbach
+  context: >
+    The county has 17 municipalities: Bad Wiesenau, Bergzell, Fichtenau, Gundau a. Tannsee,
+    Hausried, Holzbrunnen, Irlenberg, Krainthal, Moosbach, Otterling, Rottau-Eggen, Schilfsee,
+    Tannsee, Vallried, Wallkirchen, Warnau, Weihern; the Tannseer Tal, the Leitental, the
+    Vorland, Region 21. The upstream levels that bind it are Bezirk Oberbayern, Freistaat Bayern
+    and the Bund.
+  readers: Sozialwerk-Zentrum Moosbach and a foresight team
+  guiding_question: >
+    can an inter-municipal coordination structure for social provision (the "Interkommunale
+    Nachbarschaftslotsen") be designed and anchored so that it still works in 2035 and 2040?
+  change: change in MANDATES, MONEY, STAFFING, RULES and LEGITIMACY around social provision
+
+prompt:
+  signals:
+    - a decision, budget, levy (Kreisumlage, Bezirksumlage, Hebesatz) or mandate
+    - "staffing: vacancies, posts refilled or left empty, leadership changes, recruitment failure"
+    - "a service change: opening, closure, Aufnahmestopp, waiting list, reduced opening hours"
+    - a coordination body forming, meeting with a decision, merging or dissolving
+    - a rule or SGB change, a state or federal programme, a funding call, a grant ending
+    - a data release or report on demand and supply; controversy about social provision
+  signal_scope: The development may be in the county or at an upstream level whose effect reaches it.
+  not_signals: >
+    sport, culture and leisure listings, tourism, police blotter and accidents, obituaries,
+    weather, church service times and parish festivities, opinion without a development, generic
+    national news with no effect on the county
+  relevance_high: about a place, service or body in the county
+  relevance_medium: Bezirk/Bavarian/federal with a clear effect on the county
+  consequence: >
+    A new statutory duty, a budget line cut, a levy rise, a service closure, a new or dissolved
+    coordination body, a grant ending = 0.8+; a single event or a small grant = 0.3; a routine
+    notice = 0.1.
+  entity_examples:
+    places: municipalities, the county, valleys and regions (Landkreis Moosbach, Tannseer Tal, Oberbayern, Bayern …)
+    organisations: authorities, providers, associations, church bodies, companies
+    forums: >
+      committees, councils, networks, round tables, working groups (Kreistag,
+      Jugendhilfeausschuss, Sozialbeirat, Netzwerk Ehrenamt …)
+    programmes: funding programmes, projects, schemes (SeLA, PflegesoNah, LEADER, Nachbarschaftslotsen …)
+    offices: roles such as "Landrat", "Erster Bürgermeister Wallkirchen", "Jugendamtsleitung"
+  chain_examples: >
+    a Bezirksumlage rise, then a county budget, then a municipal grant cut; a state programme
+    ending, then a provider's post left empty, then a service cutting its hours
+  judge_guidance: |
+    - A Kita or care facility opening is evidence on q07 only if the text ties it to demand
+      (waiting list, shortfall) or documents added capacity.
+    - A council agenda item "Haushalt 2027" is not evidence on q01 until the text states a cut,
+      a freeze, a higher levy or a protected budget line.
+    - A single job advertisement is not evidence on q06; a post left unfilled, re-advertised
+      again, or a service cutting hours for lack of staff is.
+    - An announced meeting is not its outcome.
+    - Direction follows the question, not the mood: for q03, "for" is good news
+      (Nachbarschaftslotsen moving into regular governance); for q01, "for" is bad news (the
+      municipalities' room shrinking).
+    - Place. q01–q14 concern Landkreis Moosbach and its municipalities, providers and bodies. A
+      signal from the Bezirk, the Freistaat or the Bund counts in two cases. (a) The question
+      itself names that level (Bezirksumlage in q02; state programmes and grants in q12) or the
+      text states an effect on the county: judge it at its normal strength. (b) The text states a
+      binding change of rules, funding or refinancing that applies to the county's providers,
+      municipalities or programmes because it applies statewide or nationwide (a federal cap on
+      refinancing provider wages, a new state funding condition, a statutory change to SGB
+      benefits): judge it, but never stronger than "weak", since the local effect is not yet
+      shown. Debates, studies and opinions from those levels do not count under (b) — only
+      decided or formally proposed changes (a bill, a draft, a working paper of the ministry, a
+      regulation, a funding guideline). q15 concerns peer models elsewhere (Gemeindeschwester plus,
+      Community Nursing, Präventionsketten and comparable coordination structures): "for" = a peer
+      model moved into regular financing or permanent structures; "against" = it ended, shrank or
+      survives only on temporary bridge money. Signals about other places count only for q15.
+  scout_sources: >
+    municipalities and their councils, the Landratsamt and its services, Bezirk Oberbayern,
+    Bavarian and federal ministries and agencies, welfare associations (Sozialwerk, Diakonie, AWO,
+    BRK, Lebenshilfe, Paritätischer), churches, established local and regional media, research
+    institutes, the social planning of comparable counties
+  scout_never: tourism or leisure event portals
+  scout_name_example: Gemeinde Weihern – Aktuelles
+
+weekly_note:
+  label: Freitagsnotiz
+  caption: Wochennotiz an das Sozialwerk-Zentrum Moosbach
+  recipient: the Sozialwerk contact
+
+search:
+  country: DE
+  region: Bavaria
+  city: Moosbach
+  timezone: Europe/Berlin
+
+layers:
+- code: gemeinden
+  label: Gemeinden
+- code: landkreis
+  label: Landkreis & Dienste
+- code: wohlfahrt
+  label: Wohlfahrt & Zivilgesellschaft
+- code: kirche
+  label: Kirche
+- code: bezirk
+  label: Bezirk Oberbayern
+- code: freistaat
+  label: Freistaat Bayern
+  always_judged: true
+- code: bund
+  label: Bund
+  always_judged: true
+- code: medien
+  label: Medien & Forschung
+- code: vergleich
+  label: Vergleichsfälle
+  always_judged: true
+scopes:
+- code: gemeinde
+  local: true
+- code: landkreis
+  local: true
+- code: bezirk
+- code: land
+- code: bund
+- code: eu
+- code: extern
+topics:
+- family: struktur
+  label: Struktur
+  topics:
+  - code: koordination
+    label: Koordination & Netzwerke
+    keywords: [koordination, koordinierung, vernetzung, netzwerk, runder tisch, runden tisch, arbeitskreis, sozialbeirat,
+      steuerungsgruppe, lenkungsgruppe, versorgungskonferenz, pflegekonferenz, psag]
+  - code: steuerung
+    label: Steuerung, Mandat & Trägerschaft
+    keywords: [trägerschaft, mandat, zweckvereinbarung, kooperationsvereinbarung, geschäftsordnung, federführend,
+      institutionelle verankerung]
+  - code: verstetigung
+    label: Verstetigung & Regelfinanzierung
+    keywords: [verstetig, regelfinanzierung, dauerhaft, überführt, regelangebot]
+  - code: interkommunal
+    label: Interkommunale Zusammenarbeit
+    keywords: [interkommunal, gemeindeübergreifend, trägerübergreifend, ressortübergreifend, zweckverband]
+  - code: quartier
+    label: Quartier & Sozialraum
+    keywords: [quartier, sozialraum, nachbarschaft, dorfgemeinschaft]
+  - code: daten
+    label: Daten & Sozialberichterstattung
+    keywords: [sozialbericht, sozialplanung, statistik, bedarfsanalyse, bedarfsplanung, erhebung, monitoring]
+  - code: kirchenstruktur
+    label: Kirchliche Strukturen
+    keywords: [dekanat, pfarrverband, pfarrverbände, pfarrei, seelsorgsraum, kirchenimmobilie, pfarrheim, kirchensteuer]
+  - code: traegerwandel
+    label: Trägerwandel (Fusion, Schließung, Neugründung)
+    keywords: [fusion, fusioniert, zusammengelegt, zusammenlegung, schließung, schließt, insolvenz, neugründung,
+      aufgelöst, trägerwechsel]
+- family: personal
+  label: Personal
+  topics:
+  - code: fachkraefte
+    label: Fachkräfte
+    keywords: [fachkräfte, fachkraft, personalmangel, personalengpass, pflegefachkraft, pflegefachkräfte, sozialpädagog,
+      erzieher, krankheitsausfall, fluktuation]
+  - code: stellen
+    label: Stellen & Nachbesetzung
+    keywords: [stellenanzeige, stellenausschreibung, stellenplan, stellenstreichung, vakant, unbesetzt, nachbesetzung,
+      neu besetzt, projektstelle]
+  - code: leitung
+    label: Leitungswechsel & Ämter
+    keywords: [leitungswechsel, neue leitung, geschäftsführung, geschäftsführer, einrichtungsleitung, bereichsleitung,
+      ruhestand, amtsantritt, nachfolger]
+  - code: ehrenamt
+    label: Ehrenamt
+    keywords: [ehrenamt, nachbarschaftshilfe, freiwillig, bürgerschaftlich]
+- family: bedarf
+  label: Bedarf & Angebot
+  topics:
+  - code: pflege
+    label: Pflege & Alter
+    keywords: [pflege, senioren, tagespflege, kurzzeitpflege, pflegestützpunkt, pflegeheim, altenheim, demenz, pflegende
+        angehörige, häusliche pflege, ambulante pflege, hospiz]
+  - code: jugend-familie
+    label: Jugend, Familie & Kita
+    keywords: [jugendhilfe, jugendamt, kita, kinderbetreuung, hilfen zur erziehung, erziehungsberatung, familienstützpunkt,
+      jugendarbeit, schulbegleitung, kindergarten, krippe]
+  - code: eingliederung
+    label: Eingliederung & Inklusion
+    keywords: [eingliederungshilfe, inklusion, inklusiv, behinderung, behindertenarbeit, bthg]
+  - code: psyche
+    label: Psychische Gesundheit & Sucht
+    keywords: [psychisch, psychiatr, psychosozial, suchtberatung, suchthilfe, suchtkrank, krisendienst, depression]
+  - code: armut
+    label: Armut & Grundsicherung
+    keywords: [armut, altersarmut, grundsicherung, bürgergeld, tafel, schuldnerberatung, sozialhilfe, wohngeld]
+  - code: wohnen
+    label: Wohnen & Wohnungsnot
+    keywords: [wohnungsnot, wohnraum, sozialwohnung, wohnungsbau, obdachlos, wohnungslos, betreutes wohnen]
+  - code: integration
+    label: Migration & Integration
+    keywords: [integration, migration, geflüchtete, flüchtling, asyl, zuwander, sprachkurs]
+  - code: teilhabe
+    label: Einsamkeit & Teilhabe
+    keywords: [teilhabe, einsamkeit, einsam, begegnungsstätte, seniorentreff, mehrgenerationenhaus]
+  - code: gesundheit
+    label: Gesundheitsversorgung
+    keywords: [krankenhaus, klinik, hausarzt, hausärzt, ärztemangel, gesundheitsversorgung, gesundheitsregion, notaufnahme,
+      community nurs, gemeindeschwester]
+  - code: mobilitaet
+    label: Mobilität & Erreichbarkeit
+    keywords: [öpnv, buslinie, rufbus, rvv, wanderbus, fahrdienst, barrierefrei, bürgerbus, mitfahrbank, fahrplan,
+      taktverdichtung, fahrtausfall, on-demand, erreichbarkeit]
+  - code: demografie
+    label: Demografie
+    keywords: [demograf, demograph, bevölkerungsentwicklung, bevölkerungsprognose, alterung, überalterung, geburtenzahl]
+- family: geld
+  label: Geld
+  topics:
+  - code: haushalt
+    label: Kommunalhaushalt
+    keywords: [haushalt, kreishaushalt, nachtragshaushalt, defizit, konsolidierung, kürzung, kürzt, kürzen, gekürzt,
+      einsparung, deckungslücke, freiwillige leistung]
+  - code: umlagen
+    label: Kreis- & Bezirksumlage
+    keywords: [kreisumlage, bezirksumlage, umlage, hebesatz, hebesätz, schlüsselzuweisung, finanzausgleich]
+  - code: foerderung
+    label: Förderung & Zuschüsse
+    keywords: [förder, zuschuss, zuschüss, zuwendung, sela, pflegesonah, leader, esf, aktion mensch, kofinanzierung,
+      eigenanteil]
+  - code: foerderende
+    label: Förderende & Anschlussfinanzierung
+    keywords: [förderende, auslauf, läuft aus, anschlussförderung, anschlussfinanzierung, befristet, förderperiode]
+  - code: vereinbarungen
+    label: Leistungs- & Vergütungsvereinbarungen
+    keywords: [leistungsvereinbarung, vergütungsvereinbarung, vergütung, pflegesatz, pflegesätze, rahmenvertrag,
+      entgelt]
+- family: regeln
+  label: Regeln
+  topics:
+  - code: gesetzgebung
+    label: Gesetzgebung & Verordnung
+    keywords: [gesetz, referentenentwurf, verordnung, richtlinie, inkrafttreten, tritt in kraft, rechtsanspruch,
+      konnexität, kabinettsbeschluss, bundestag, bundesrat]
+  - code: sgb
+    label: SGB-Reformen
+    keywords: [sgb, bürgergeld, grundsicherung, sozialgesetzbuch, pflegereform, bthg]
+  - code: landesprogramm
+    label: Landesprogramme
+    keywords: [landesprogramm, staatsministerium, stmas, stmgp, sela, pflegesonah]
+- family: stimmung
+  label: Stimmung
+  topics:
+  - code: politik
+    label: Politischer Wechsel
+    keywords: [kommunalwahl, bürgermeisterwahl, landratswahl, stichwahl, gewählt, wahlkampf, fraktion]
+  - code: kontroverse
+    label: Kontroverse & Protest
+    keywords: [bürgerinitiative, bürgerbegehren, petition, protest, widerstand, kritik, kritisiert, umstritten,
+      streit, kontrovers, abgelehnt, vertagt]
+mock:
+  not_a_signal: [fußball, fussball, 'tsv ', derby, konzert, festival, polizei, unfall, wetter, gottesdienst]
+  forward: [beschließt, plant, soll, künftig, ab 2027, antrag, frist]
+  signal_types:
+    funding_call: [förderaufruf, antragsfrist, bewerbungsfrist, bewerbungsschluss, förderrichtlinie]
+    budget: [haushalt, kreishaushalt, nachtragshaushalt, kreisumlage, bezirksumlage, umlage, hebesatz]
+    service_change: [öffnungszeit, aufnahmestopp, warteliste, verkürzt, schließt, schließung, eröffnet, eröffnung,
+      neues angebot, eingestellt]
+    staffing: [personalmangel, fachkräftemangel, stellenanzeige, stellenausschreibung, nachbesetzung, vakant, unbesetzt,
+      neue leitung, leitungswechsel, ruhestand, nachfolger]
+    decision: [beschließt, beschluss, beschlossen, verabschiedet, genehmigt, abgelehnt]
+    planning: [plant, planung, konzept, entwurf]
+    disruption: [fahrtausfall, ausfall, streik, störung, notstand]
+    data_release: [sozialbericht, statistik, zahlen, bericht, erhebung]
+    research: [studie, forschung, untersuchung, evaluation]
+    position: [fordert, warnt, kritisiert, positionspapier, stellungnahme, appell]

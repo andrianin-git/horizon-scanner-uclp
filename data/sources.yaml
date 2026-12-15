@@ -1,0 +1,29 @@
+# The source catalogue: every place the scanner should read. Empty to start with.
+# After editing, run scripts/check_sources.py (it writes sources-live.json: only sources
+# that answered are collected) and then scripts/load_sources.py.
+#
+# One entry per source:
+#
+# - slug: beispiel-pressemitteilungen     # unique, lower-case, never changed afterwards
+#   name: Beispiel e.V. — Pressemitteilungen
+#   layer: verbaende                      # a layer code from profile.yaml
+#   authority: high                       # high | medium | low — how far you trust it
+#   scope: regional                       # a scope code from profile.yaml
+#   places: []                            # place names from entities.yaml, if it covers any
+#   method: rss                           # see below
+#   url: https://www.example.org/presse/feed.xml
+#   homepage: https://www.example.org/
+#   priority: core                        # core | thematic — core is extracted first
+#   cadence: weekly                       # free text, for your own orientation
+#   notes: Why this source, and what you saw when you checked it.
+#
+# method, collected:
+#   rss    an RSS or Atom feed
+#   page   a list page ("Aktuelles", "Pressemitteilungen"); its links are the items
+#   query  a news search; give `query: "…"` instead of a url
+#   diff   one page whose text matters; each change to it is an item
+#   pdf    a list page whose linked PDFs are read (agendas, minutes, budgets)
+# method, catalogued only (listed in the interface, never fetched):
+#   newsletter | api | social
+
+[]

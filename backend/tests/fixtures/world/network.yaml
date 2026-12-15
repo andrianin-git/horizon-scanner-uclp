@@ -1,0 +1,113 @@
+# Test world: the evidence graph seed. An edge is listed only where a source supports the
+# relation. Endpoints are entity slugs from entities.yaml. Direction reads "a <relation> b".
+# relation ∈ funding | commissioning | membership | coordination | supervision | cooperation |
+#            consultation | transfer
+# brief_ref is a free-text pointer into the research the entry came from.
+
+edges:
+  - {a: fachstelle-soziales-senioren, b: sozialbeirat, relation: coordination, confidence: high, brief_ref: "32",
+     evidence_de: "Die Fachstelle nennt den Sozialbeirat als gemeinsames Gremium (Fachstellenseite des Landkreises)."}
+  - {a: fachstelle-soziales-senioren, b: netzwerk-ehrenamt, relation: coordination, confidence: high, brief_ref: "32",
+     evidence_de: "Fachstellenseite des Landkreises."}
+  - {a: fachstelle-soziales-senioren, b: netzwerk-quartiersmanagement, relation: coordination, confidence: high, brief_ref: "32",
+     evidence_de: "Fachstellenseite des Landkreises."}
+  - {a: fachstelle-soziales-senioren, b: netzwerk-integration, relation: coordination, confidence: high, brief_ref: "32",
+     evidence_de: "Fachstellenseite des Landkreises."}
+  - {a: fachstelle-soziales-senioren, b: verbund-psychische-gesundheit, relation: coordination, confidence: high, brief_ref: "32",
+     evidence_de: "Fachstellenseite des Landkreises."}
+  - {a: bezirk-oberbayern, b: pflegestuetzpunkt-moosbach, relation: consultation, confidence: high, brief_ref: "33",
+     evidence_de: "Der Bezirk berät regelmäßig vor Ort im Pflegestützpunkt."}
+  - {a: jugendamt-moosbach, b: diakonie-jugendhilfe-moosbach, relation: commissioning, confidence: high, brief_ref: "56",
+     evidence_de: "Der Träger gibt an, im Auftrag des Jugendamts zu arbeiten (SGB VIII)."}
+  - {a: bezirk-oberbayern, b: lebenshilfe-moosbach, relation: funding, confidence: high, brief_ref: "57",
+     evidence_de: "Förderhinweis der Offenen Behindertenarbeit Lebensweg."}
+  - {a: freistaat-bayern, b: lebenshilfe-moosbach, relation: funding, confidence: high, brief_ref: "57",
+     evidence_de: "Förderhinweis der Offenen Behindertenarbeit Lebensweg."}
+  - {a: erzbistum-muenchen-freising, b: dekanat-moosbach, relation: supervision, confidence: high, brief_ref: "13",
+     evidence_de: "Strukturseite des Erzbistums: das Dekanat als mittlere Ebene."}
+  - {a: dekanat-moosbach, b: pfarrverbaende-dekanat-moosbach, relation: coordination, confidence: high, brief_ref: "13",
+     evidence_de: "Das Dekanat umfasst mehrere Pfarrverbände und soll überpfarrlich vernetzen."}
+  - {a: dekanat-bad-auen, b: evang-gemeinden-moosbach, relation: cooperation, confidence: high, brief_ref: "47",
+     evidence_de: "Seiten des Dekanats und der Region Holzbrunnen."}
+  - {a: regionalentwicklung-vorland, b: lokale-projekttraeger, relation: funding, confidence: high, brief_ref: "39",
+     evidence_de: "LEADER-Projektauswahl der LAG."}
+  - {a: landratsamt-moosbach, b: wanderbus, relation: funding, confidence: medium, brief_ref: "41",
+     evidence_de: "Meldung des Verkehrsverbunds zum Wanderbus (Förderung durch den Landkreis und öffentliche Partner)."}
+  # Conveners of the standing forums.
+  - {a: landratsamt-moosbach, b: jugendhilfeausschuss, relation: coordination, confidence: high, brief_ref: "36",
+     evidence_de: "Gesetzlicher Ausschuss des Landkreises; öffentliche Sitzungen und Tagesordnungen."}
+  - {a: landratsamt-moosbach, b: gesundheitsregionplus, relation: coordination, confidence: high, brief_ref: "34",
+     evidence_de: "Landkreis baut die GesundheitsregionPlus auf („im Aufbau“)."}
+  - {a: bezirk-oberbayern, b: gsv-gremium, relation: coordination, confidence: high, brief_ref: "58",
+     evidence_de: "Öffentliche Beschreibung des Gremiums durch den Bezirk."}
+  - {a: landratsamt-moosbach, b: fachstelle-soziales-senioren, relation: supervision, confidence: high, brief_ref: "6",
+     evidence_de: "Die Fachstelle ist Teil des Landratsamts."}
+
+forums:
+  - {slug: sozialbeirat, convener_de: Landkreis / Fachstelle für Soziales und Senioren, attendance_visible: false, public_minutes: false, brief_ref: "32",
+     treatment_de: "Hohe Priorität; Mitglieder, Mandat und Turnus sind öffentlich nicht belegt."}
+  - {slug: netzwerk-ehrenamt, convener_de: Landkreis / Fachstelle, attendance_visible: false, public_minutes: false, brief_ref: "32",
+     treatment_de: "Seite der Fachstelle beobachten; Termine werden dort angekündigt."}
+  - {slug: netzwerk-quartiersmanagement, convener_de: Landkreis / Fachstelle, attendance_visible: false, public_minutes: false, brief_ref: "32",
+     treatment_de: "Thematisch nah an den Nachbarschaftslotsen; auf Überschneidungen achten."}
+  - {slug: netzwerk-integration, convener_de: Landkreis / Fachstelle, attendance_visible: false, public_minutes: false, brief_ref: "32",
+     treatment_de: "Auf neue Themen und Beteiligte achten."}
+  - {slug: verbund-psychische-gesundheit, convener_de: Landkreis / Fachstelle, attendance_visible: false, public_minutes: false, brief_ref: "32",
+     treatment_de: "Als Knoten der psychosozialen Koordination beobachten."}
+  - {slug: jugendhilfeausschuss, convener_de: Landkreis, attendance_visible: true, public_minutes: true, brief_ref: "36",
+     treatment_de: "Jede Tagesordnung und jedes Protokoll einlesen."}
+  - {slug: gesundheitsregionplus, convener_de: Landkreis, attendance_visible: false, public_minutes: false, brief_ref: "34",
+     treatment_de: "Im Aufbau: Stellenbesetzung, Themen und Mitglieder sind selbst Signale."}
+  - {slug: gsv-gremium, convener_de: Bezirk Oberbayern, attendance_visible: false, public_minutes: false, brief_ref: "58",
+     treatment_de: "Signal auf Bezirksebene; ersetzt keine Koordination im Landkreis."}
+
+# Invented for the tests: one entry per kind and enough of them to test ordering.
+gaps:
+  - kind: missing_edge
+    actors: [sozialwerk-zentrum-moosbach, nachbarschaftslotsen, landratsamt-moosbach]
+    title_de: "Sozialwerk-Zentrum ↔ Nachbarschaftslotsen ↔ Landkreis"
+    detail_de: "Keine öffentliche Quelle nennt die Art der Beziehung: Förderung, Trägerschaft oder Kooperation."
+  - kind: not_found
+    actors: []
+    title_de: "Pflegekonferenz"
+    detail_de: "Keine aktuelle öffentliche Quelle belegt eine landkreisweite Pflegekonferenz."
+  - kind: interview
+    actors: [nachbarschaftslotsen]
+    title_de: Steuerung der Nachbarschaftslotsen
+    detail_de: "Steuerungsgruppe, Turnus und Berichtswege stehen in keiner Quelle."
+  - kind: interview
+    actors: []
+    title_de: Beteiligung der Gemeinden
+    detail_de: "Welche Gemeinden mitmachen, ist nur aus Gesprächen zu erfahren."
+  - kind: interview
+    actors: [sozialbeirat, netzwerk-quartiersmanagement, netzwerk-ehrenamt, netzwerk-integration]
+    title_de: Teilnahme an den Netzwerken
+    detail_de: "Anwesenheit und Turnus der Treffen werden nicht veröffentlicht."
+  - kind: interview
+    actors: []
+    title_de: Vermittlungswege
+    detail_de: "Wer wen wohin vermittelt, steht in keiner öffentlichen Quelle."
+  - kind: interview
+    actors: []
+    title_de: Wartezeiten
+    detail_de: "Trägerseiten zeigen das Angebot, keine Wartelisten."
+  - kind: interview
+    actors: []
+    title_de: Personalwechsel
+    detail_de: "Dauer von Vakanzen und Fluktuation sind öffentlich nicht belegt."
+  - kind: interview
+    actors: []
+    title_de: Leistungsverträge
+    detail_de: "Vereinbarungen zwischen Kostenträgern und Trägern sind nicht öffentlich."
+  - kind: interview
+    actors: []
+    title_de: Datenbestände
+    detail_de: "Welche Daten es gibt und wem sie gehören, ist nicht dokumentiert."
+  - kind: interview
+    actors: [sozialwerk-zentrum-moosbach]
+    title_de: Rolle des Sozialwerk-Zentrums
+    detail_de: "Die angestrebte Rolle nach Projektende steht in keiner Quelle."
+  - kind: interview
+    actors: []
+    title_de: Kosten nach Förderende
+    detail_de: "Jahreskosten und mögliche Kostenträger sind öffentlich nicht beziffert."

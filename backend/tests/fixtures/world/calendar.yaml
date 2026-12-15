@@ -1,0 +1,90 @@
+# Test world: seeded dates, deadlines and watch windows of the made-up county.
+# kind ∈ event | deadline | window. A window has start and end; a deadline has only deadline.
+
+- slug: wallkirchen-gr-2026-10-13
+  kind: event
+  start: 2026-10-13
+  place: wallkirchen
+  brief_ref: "29"
+  name_de: "Gemeinderat Wallkirchen"
+  note_de: "Erste örtliche Tagesordnung nach dem Recherchestand im verifizierten Sitzungskalender."
+
+- slug: wanderbus-saisonende-2026
+  kind: event
+  start: 2026-10-25
+  place: landkreis-moosbach
+  programme: wanderbus
+  brief_ref: "41"
+  name_de: "Ende der Wanderbus-Saison 2026"
+  note_de: "Anlass für Fahrgastzahlen und Entscheidungen über die Fortführung; Beleg für saisonale Erreichbarkeit."
+
+- slug: pflegesonah-frist-2026
+  kind: deadline
+  deadline: 2026-10-31
+  place: bayern
+  programme: pflegesonah
+  brief_ref: "11"
+  name_de: "PflegesoNah 2026 – Antragsfrist"
+  note_de: "Letzter Termin für Anträge auf Pflegeinfrastruktur in der laufenden Runde."
+
+- slug: wallkirchen-gr-2026-11-10
+  kind: event
+  start: 2026-11-10
+  place: wallkirchen
+  brief_ref: "29"
+  name_de: "Gemeinderat Wallkirchen"
+  note_de: "Signal zu örtlicher Steuerung und Haushalt."
+
+- slug: wallkirchen-gr-2026-12-08
+  kind: event
+  start: 2026-12-08
+  place: wallkirchen
+  brief_ref: "29"
+  name_de: "Gemeinderat Wallkirchen"
+  note_de: "Wahrscheinlicher Entscheidungspunkt zum Jahresende."
+
+- slug: haushalte-2027-landkreis-gemeinden
+  kind: window
+  start: 2026-11-01
+  end: 2027-03-31
+  place: landkreis-moosbach
+  brief_ref: "calendar"
+  name_de: "Haushaltsberatungen 2027 in Landkreis und Gemeinden"
+  note_de: "Kreisumlage, Zuschüsse für freiwillige Leistungen, Stellen und Projektfortführung beobachten. Genaue Termine sind nicht alle veröffentlicht."
+
+- slug: bezirk-haushalt-2027
+  kind: window
+  start: 2026-11-01
+  end: 2026-12-31
+  place: oberbayern
+  brief_ref: "79"
+  name_de: "Bezirk Oberbayern – Haushalt 2027 und Bezirksumlage"
+  note_de: "Der Haushalt 2026 wurde im Dezember 2025 beschlossen; die Sitzungstermine-Seite nutzen statt ein Datum anzunehmen."
+
+- slug: sela-laufend
+  kind: window
+  start: 2026-10-08
+  end: 2027-10-31
+  place: bayern
+  programme: sela
+  brief_ref: "12"
+  name_de: "SeLA-Anträge (nach verpflichtender Vorabberatung)"
+  note_de: "Laufend; direkt relevant für Quartier, Nachbarschaftshilfe und Finanzierung nach Projektende."
+
+- slug: landtag-kalender-2027
+  kind: window
+  start: 2026-10-08
+  end: 2027-10-31
+  place: bayern
+  brief_ref: "50"
+  name_de: "Bayerischer Landtag – Plenar- und Ausschusskalender"
+  note_de: "SGB-Umsetzung, Sozialpolitik und Änderungen von Förderregeln beobachten."
+
+- slug: sgb2-stufe2-2027-08-01
+  kind: deadline
+  deadline: 2027-08-01
+  place: bayern
+  programme: grundsicherungsgeld
+  brief_ref: "75"
+  name_de: "Weitere Vorschriften des 13. SGB-II-Änderungsgesetzes treten in Kraft"
+  note_de: "Zweite Umsetzungsstufe für das Jobcenter und angrenzende örtliche Hilfen."

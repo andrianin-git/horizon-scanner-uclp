@@ -1,0 +1,13 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: scanner
+      POSTGRES_PASSWORD: scanner
+      POSTGRES_DB: scanner
+    ports:
+      - "5441:5432"
+    volumes:
+      - scanner_pgdata:/var/lib/postgresql/data
+volumes:
+  scanner_pgdata:

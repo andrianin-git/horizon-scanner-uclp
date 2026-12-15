@@ -1,0 +1,205 @@
+# Test world: fifteen standing monitoring questions.
+#   for      = evidence for the concern or transition (the yes-answer to the question)
+#   against  = evidence against it / stabilising
+# Whether "for" is good or bad news differs per question (q03 for = Verstetigung; q01 for =
+# shrinking room), so each side carries its own short label for the UI.
+# The `mock:` blocks are the keyword rules the judge uses without an API key.
+
+- id: q01
+  title_de: Verlieren die Gemeinden ihren Spielraum für soziale und präventive Arbeit?
+  driver_de: Kommunaler Handlungsspielraum; Finanzierung
+  sources_de: Gemeindehaushalte; Landkreishaushalt und Amtsblatt; Bezirkshaushalt; bayerischer Finanzausgleich
+  for_label_de: Spielraum schrumpft
+  for_de: Haushaltssperre, Kürzung freiwilliger Leistungen, höhere Umlagen, aufgeschobene Kofinanzierung, gestrichene Projektstellen
+  against_label_de: Spielraum hält
+  against_de: Sozial- und Präventionsposten geschützt oder erhöht; mehrjährige Zusagen; freie Einnahmen fangen Umlagen auf
+  mock:
+    topic: [haushaltssperre, "freiwillige leistung", sparliste]
+    default: for
+
+- id: q02
+  title_de: Verdrängen Kreisumlage und Bezirksumlage spürbar die örtliche Koordinationskapazität?
+  driver_de: Finanzierung; institutionelle Verankerung
+  sources_de: Bezirkshaushalt, Kreishaushalt, 17 Gemeindehaushalte, StMFH
+  for_label_de: Umlagen verdrängen
+  for_de: steigende Hebesätze und Aussagen von Gemeinden, dass Zuschüsse oder Stellen gestrichen werden müssen
+  against_label_de: Umlagen abgefedert
+  against_de: Umlageerhöhungen durch Zuweisungen oder Einnahmen ausgeglichen, ohne Abbau sozialer Leistungen
+  mock:
+    topic: [kreisumlage, bezirksumlage, hebesatz]
+    default: for
+
+- id: q03
+  title_de: Wird aus dem Projekt Nachbarschaftslotsen vor Förderende eine reguläre Struktur?
+  driver_de: Verstetigungsmodell; Trägerschaft
+  sources_de: Ausschüsse und Haushalt des Landkreises; 17 Gemeinderäte; Stellenseiten
+  for_label_de: Verstetigung in Sicht
+  for_de: dauerhafter Haushaltstitel, Stelle im Stellenplan, förmliches Mandat, Zweck- oder Kooperationsvereinbarung, regelmäßige Berichte an Ausschüsse
+  against_label_de: Bleibt Projekt
+  against_de: wiederholte befristete Verlängerungen; kein Träger nach Förderende; die Rolle verschwindet aus Haushalt oder Organigramm
+  mock:
+    topic: [nachbarschaftslots, lotsen]
+    cues:
+      - {direction: for, words: [verstetig, dauerhaft, stellenplan]}
+      - {direction: against, words: [befristet, auslauf, förderende]}
+
+- id: q04
+  title_de: Wird Koordination formalisiert, oder hängt sie weiter an persönlichen Beziehungen?
+  driver_de: Steuerungsstruktur; Governance
+  sources_de: Fachstelle, Sozialbeirat, Netzwerkseiten, Ausschusstagesordnungen, Interviews
+  for_label_de: Wird formalisiert
+  for_de: fester Turnus, benannter Vorsitz, Mitgliedschaftsregeln, Protokolle, Arbeitsprogramm, Nachfolgeregelungen
+  against_label_de: Hängt an Personen
+  against_de: Treffen nur „bei Bedarf“; keine Protokolle; Beteiligung bricht nach Personalwechsel ein
+  mock:
+    topic: [geschäftsordnung, kooperationsvereinbarung, arbeitsprogramm, "bei bedarf"]
+    cues:
+      - {direction: against, words: ["bei bedarf"]}
+    default: for
+
+- id: q05
+  title_de: Verändern die politischen Wechsel von 2026 die Unterstützung für interkommunale Koordination?
+  driver_de: politische Robustheit bis 2035/40
+  sources_de: Tagesordnungen und Protokolle der Räte, Seiten von Bürgermeistern und Landrat, Lokalmedien
+  for_label_de: Unterstützung bröckelt
+  for_de: Anträge, Mittel zu streichen, den Träger zu wechseln oder Leistungen zu kommunalisieren; parteipolitischer Streit
+  against_label_de: Parteiübergreifend getragen
+  against_de: parteiübergreifende Haushaltsbeschlüsse; Zusagen in Vereinbarungen und Verwaltung verankert statt an Personen
+  mock:
+    topic: [bürgermeister, landrat, stadtrat, gemeinderat]
+    cues:
+      - {direction: for, words: [streit, abgelehnt, kontrovers]}
+
+- id: q06
+  title_de: Wird der Fachkräftemangel zur Grenze der Versorgungskapazität statt bloß zum Rekrutierungsproblem?
+  driver_de: Fachkräfte
+  sources_de: Stellenbörsen von Lebenshilfe, Sozialwerk, Diakonie, BRK, AWO; Krankenhaus; Ratsunterlagen
+  for_label_de: Kapazität sinkt
+  for_de: wiederkehrende Vakanzen, lange Neuausschreibungen, verkürzte Zeiten, Bett- oder Platzschließungen, Abhängigkeit von Leiharbeit
+  against_label_de: Kapazität gehalten
+  against_de: Stellen rasch besetzt; Kapazität und Öffnungszeiten gehalten, während die Fallzahlen steigen
+  mock:
+    topic: [personalmangel, fachkräftemangel, unbesetzt, vakant]
+    default: for
+
+- id: q07
+  title_de: Wo wächst der Bedarf schneller als das Angebot?
+  driver_de: demografischer Wandel; veränderte Bedarfe
+  sources_de: Pflegestützpunkt, Jugendhilfeausschuss, Jobcenter, Krankenhaus, Bezirks-Dashboards, Statistik
+  for_label_de: Bedarf überholt Angebot
+  for_de: Wartelisten, Aufnahmestopp, steigende Fallzahlen, Kita-Lücke, mehr Pflegeberatung, Schließungen
+  against_label_de: Angebot hält Schritt
+  against_de: sinkende Wartezeiten oder Fallzahlen; belegter Kapazitätsausbau passend zur Bevölkerungsentwicklung
+  mock:
+    topic: [warteliste, aufnahmestopp, engpass]
+    default: for
+
+- id: q08
+  title_de: Verschlechtern Mobilitätshürden den Zugang zu Leistungen, die es formal gibt?
+  driver_de: Mobilität und Teilhabe
+  sources_de: Mobilitätskonzept, RVV, Tagesordnungen der Gemeinden, Interviews mit Trägern und Nutzern
+  for_label_de: Zugang verschlechtert
+  for_de: Linienkürzungen, schwacher Abend- und Wochenendverkehr, verpasste Termine, Engpässe bei Fahrdiensten
+  against_label_de: Zugang verbessert
+  against_de: neue Linien und Takte, bedarfsgesteuerte Angebote, messbar bessere Erreichbarkeit
+  mock:
+    topic: [buslinie, rufbus, fahrdienst, takt]
+    cues:
+      - {direction: for, words: [eingestellt, gestrichen, ausfall]}
+    default: against
+
+- id: q09
+  title_de: Verschieben sich die Bedarfe von Jugend und Familie so, dass ein anderer Leistungsmix nötig wird?
+  driver_de: veränderte Unterstützungsbedarfe
+  sources_de: Jugendhilfeausschuss, Jobcenter, Kita-Bedarfsplanung, Jugendhilfe der Diakonie, BMBFSFJ
+  for_label_de: Bedarf verschiebt sich
+  for_de: veränderte Bevölkerungsprognose, mehr Hilfen zur Erziehung, Kita-Lücken, Schulvermeidung und psychische Belastung
+  against_label_de: Bedarf stabil
+  against_de: Bedarfsplanung stabilisiert sich; präventive Angebote verringern Eskalation
+  mock:
+    topic: ["hilfen zur erziehung", schulvermeid, jugendhilfebedarf]
+    default: for
+
+- id: q10
+  title_de: Setzt der kirchliche Umbau örtliche soziale Infrastruktur frei, nimmt er sie weg oder nutzt er sie um?
+  driver_de: organisatorische Rahmenbedingungen; Rolle der Sozialwerk
+  sources_de: Dekanat Moosbach, Erzbistum, Sozialwerk-Geschäftsbericht, Pfarreien
+  for_label_de: Infrastruktur fällt weg
+  for_de: Immobilienverkäufe, Pfarreizusammenlegungen, weniger Personal, Wegfall von Treffpunkten
+  against_label_de: Für Soziales umgenutzt
+  against_de: Gebäude und Ehrenamtsnetze bewusst für soziale Koordination oder Gemeinwesen umgenutzt
+  mock:
+    topic: [pfarrei, pfarrheim, pfarrverband]
+    cues:
+      - {direction: against, words: [umgenutzt, umnutzung]}
+      - {direction: for, words: [verkauf, zusammengelegt, zusammenlegung, pfarreizusammenleg, schließ]}
+
+- id: q11
+  title_de: Konsolidieren sich die Wohlfahrtsträger, weil die örtliche Trägerökonomie nicht mehr trägt?
+  driver_de: Marktlogik gegen Fürsorgelogik; Trägerschaft
+  sources_de: Meldungen und Stellen der Träger, Sozialwerk-Berichte, Räte, Förderung von Bezirk und Freistaat
+  for_label_de: Konsolidierung
+  for_de: Fusion, Insolvenz, Trägerwechsel, Rückzug aus Verträgen, Schließung
+  against_label_de: Trägerlandschaft stabil
+  against_de: neue langfristige Leistungsvereinbarungen, tragfähige Tarif- und Refinanzierungsabschlüsse, Kapazitätsausbau
+  mock:
+    topic: [insolvenz, trägerwechsel, fusion, leistungsvereinbarung]
+    cues:
+      - {direction: against, words: [leistungsvereinbarung]}
+    default: for
+
+- id: q12
+  title_de: Welche externen Förderungen erzeugen die nächste Förderklippe – und welche lassen sich in Regelfinanzierung überführen?
+  driver_de: Finanzierung; Verstetigung
+  sources_de: SeLA, PflegesoNah, LEADER, künftig ESF Plus und Stiftungen
+  for_label_de: Förderklippe
+  for_de: Projekte hängen zu 100 % an befristetem Geld; kein Plan für die Zeit nach der Förderung; wiederholte Suche nach Anschlussförderung
+  against_label_de: Überbrückbar
+  against_de: Förderung verlangt und erreicht eine Anschlussfinanzierung, einen regulären Haushaltsposten oder einen gesetzlichen Vertrag
+  mock:
+    topic: [förderende, auslauf, befristet, regelfinanzierung, verstetig]
+    cues:
+      - {direction: against, words: [regelfinanzierung, verstetig]}
+      - {direction: for, words: [förderende, auslauf, befristet]}
+
+- id: q13
+  title_de: Bewegt sich der Landkreis auf gemeinsame Daten und Sozialberichterstattung zu, oder entstehen mehr getrennte Plattformen?
+  driver_de: Koordination; Daten
+  sources_de: Fachstelle, Bezirks-Dashboards, GesundheitsregionPlus, Berichte der Träger
+  for_label_de: Gemeinsame Daten
+  for_de: gemeinsame Indikatoren, gemeinsame Taxonomie, Datenvereinbarungen, ein gemeinsamer Berichtskalender
+  against_label_de: Mehr Insellösungen
+  against_de: doppelte Portale, veraltete Verzeichnisse, inkompatible Daten, Zugangsbeschränkungen, kein benannter Datenverantwortlicher
+  mock:
+    topic: [sozialbericht, datenvereinbarung, "gemeinsame indikatoren", "doppelte portale"]
+    cues:
+      - {direction: against, words: ["doppelte portale"]}
+    default: for
+
+- id: q14
+  title_de: Wird die örtliche Legitimität präventiver Koordination stärker oder schwächer?
+  driver_de: Governance; Stimmung
+  sources_de: Ratsprotokolle, Lokalmedien, Bürgerinitiativen, Träger und Zivilgesellschaft
+  for_label_de: Legitimität schwindet
+  for_de: wiederholter Streit über Kosten, Doppelstrukturen, „Bürokratie“ und Gerechtigkeit zwischen Gemeinden
+  against_label_de: Legitimität wächst
+  against_de: sichtbare parteiübergreifende Unterstützung, Bürgerbeteiligung, konkrete Vermittlungen und Ergebnisse, die Räte zitieren
+  mock:
+    topic: [koordination, vernetzung, prävention]
+    cues:
+      - {direction: for, words: [bürokratie, doppelstruktur]}
+      - {direction: against, words: [parteiübergreifend]}
+
+- id: q15
+  title_de: Welche Vergleichsmodelle haben das Projektende überlebt – und woran lag es?
+  driver_de: institutionelle Verankerung; Trägerschaft
+  sources_de: Gemeindeschwester plus; Community Nursing; Präventionsketten; weitere Vergleichsquellen
+  for_label_de: Verstetigt
+  for_de: Übergang in reguläre Landes- oder Kommunalfinanzierung, Dauerstellen, Eingliederung in gesetzliche oder kommunale Strukturen
+  against_label_de: Ausgelaufen
+  against_de: Schließung, geografische Schrumpfung, befristete Brückenfinanzierung ohne dauerhaften Träger
+  mock:
+    topic: [gemeindeschwester, "community nursing", präventionskette]
+    cues:
+      - {direction: for, words: [regelfinanzierung, verstetig, dauerhaft]}
+      - {direction: against, words: [ausgelaufen, eingestellt, beendet]}

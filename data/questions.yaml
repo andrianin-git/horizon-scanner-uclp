@@ -1,0 +1,21 @@
+# The monitoring questions: what you want the scanner to keep an eye on over months.
+# Each signal is read as evidence FOR or AGAINST each question it bears on, with a verbatim
+# quote. Empty to start with; a scanner without questions still collects and reports.
+# Ids are q01, q02, … and must stay stable once judgements exist.
+#
+# - id: q01
+#   title_de: Wird das Angebot X vor Förderende zu einer festen Struktur?
+#   driver_de: Finanzierung; Trägerschaft          # the force behind the question
+#   sources_de: Haushalte; Gremienprotokolle       # where evidence is expected
+#   for_label_de: Verstetigung in Sicht            # short label for the FOR side
+#   for_de: dauerhafter Haushaltstitel, Stelle im Stellenplan, förmliches Mandat
+#   against_label_de: Bleibt Projekt
+#   against_de: wiederholte befristete Verlängerungen; kein Träger nach Förderende
+#   mock:                                          # optional, mock mode only
+#     topic: [angebot x, förderende]               # the signal must mention one of these
+#     cues:
+#       - {direction: for, words: [verstetig, dauerhaft]}
+#       - {direction: against, words: [befristet, läuft aus]}
+#     # default: for                               # direction when no cue matches
+
+[]

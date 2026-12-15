@@ -1,0 +1,120 @@
+# Test world: the entity dictionary of the made-up county. Places are a closed set (the
+# extractor may not invent a place); every other kind grows as extraction meets new ones.
+# The 17 municipalities are the core places (core: true).
+#
+# Offices are roles, never people: "Erster Bürgermeister Wallkirchen", not a name.
+# actor_kind (organisations, forums, programmes) places an entity in the network graph:
+#   authority | provider | forum | church | funder | programme | media | peer | other
+
+places:
+  - {slug: bad-wiesenau, name: Bad Wiesenau, core: true}
+  - {slug: bergzell, name: Bergzell, core: true}
+  - {slug: fichtenau, name: Fichtenau, core: true}
+  - {slug: gundau, name: Gundau a. Tannsee, aliases: [Gundau, Gundau am Tannsee], core: true}
+  - {slug: hausried, name: Hausried, core: true}
+  - {slug: holzbrunnen, name: Holzbrunnen, aliases: [Markt Holzbrunnen], core: true}
+  - {slug: irlenberg, name: Irlenberg, core: true}
+  - {slug: krainthal, name: Krainthal, core: true}
+  - {slug: moosbach, name: Moosbach, aliases: [Stadt Moosbach], core: true}
+  - {slug: otterling, name: Otterling, core: true}
+  - {slug: rottau-eggen, name: Rottau-Eggen, core: true}
+  - {slug: schilfsee, name: Schilfsee, aliases: [Markt Schilfsee], core: true}
+  - {slug: tannsee, name: Tannsee, aliases: [Stadt Tannsee], core: true}
+  - {slug: vallried, name: Vallried, core: true}
+  - {slug: wallkirchen, name: Wallkirchen, core: true}
+  - {slug: warnau, name: Warnau, core: true}
+  - {slug: weihern, name: Weihern, core: true}
+  - {slug: landkreis-moosbach, name: Landkreis Moosbach, aliases: [Kreis Moosbach, Lkr. Moosbach, Landkreis MB, Moosbacher Land]}
+  - {slug: tannseer-tal, name: Tannseer Tal, aliases: [Tannseer Land]}
+  - {slug: leitental, name: Leitental}
+  - {slug: vorland, name: Vorland, aliases: [Bayerisches Vorland]}
+  - {slug: region-21, name: Region 21, aliases: [Planungsregion Vorland]}
+  - {slug: oberbayern, name: Oberbayern, aliases: [Upper Bavaria]}
+  - {slug: bayern, name: Bayern, aliases: [Freistaat, Bavaria]}
+  - {slug: rheinland-pfalz, name: Rheinland-Pfalz, aliases: [RLP]}
+  - {slug: oesterreich, name: Österreich, aliases: [Austria]}
+
+organisations:
+  - {slug: sozialwerk-zentrum-moosbach, name: Sozialwerk-Zentrum Moosbach, actor_kind: provider, aliases: [Sozialwerk Moosbach, Sozialwerkzentrum Moosbach]}
+  - {slug: sozialwerkverband-muenchen-freising, name: Sozialwerkverband der Erzdiözese München und Freising, actor_kind: provider, aliases: [Sozialwerk München-Freising, Sozialwerk München und Oberbayern, Diözesan-Sozialwerkverband]}
+  - {slug: landratsamt-moosbach, name: Landratsamt Moosbach, actor_kind: authority, aliases: [Landratsamt]}
+  - {slug: fachstelle-soziales-senioren, name: Fachstelle für Soziales und Senioren, actor_kind: authority, aliases: [Fachstelle Soziales und Senioren, Sozialplanung Landkreis Moosbach]}
+  - {slug: jugendamt-moosbach, name: Jugendamt Landkreis Moosbach, actor_kind: authority, aliases: [Jugendamt, Kreisjugendamt Moosbach]}
+  - {slug: jobcenter-moosbach, name: Jobcenter Landkreis Moosbach, actor_kind: authority, aliases: [Jobcenter Moosbach, Jobcenter]}
+  - {slug: pflegestuetzpunkt-moosbach, name: Pflegestützpunkt Landkreis Moosbach, actor_kind: authority, aliases: [Pflegestützpunkt]}
+  - {slug: bezirk-oberbayern, name: Bezirk Oberbayern, actor_kind: authority, aliases: [Bezirk]}
+  - {slug: freistaat-bayern, name: Freistaat Bayern (Staatsregierung), actor_kind: funder, aliases: [Bayerische Staatsregierung]}
+  - {slug: stmas, name: "Bayerisches Staatsministerium für Familie, Arbeit und Soziales", actor_kind: authority, aliases: [StMAS, Sozialministerium]}
+  - {slug: stmgp, name: "Bayerisches Staatsministerium für Gesundheit, Pflege und Prävention", actor_kind: authority, aliases: [StMGP, Gesundheitsministerium Bayern]}
+  - {slug: stmfh, name: Bayerisches Staatsministerium der Finanzen und für Heimat, actor_kind: authority, aliases: [StMFH, Finanzministerium Bayern]}
+  - {slug: bayerischer-landtag, name: Bayerischer Landtag, actor_kind: authority, aliases: [Landtag]}
+  - {slug: bmas, name: Bundesministerium für Arbeit und Soziales, actor_kind: authority, aliases: [BMAS]}
+  - {slug: bmbfsfj, name: "Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend", actor_kind: authority, aliases: [BMBFSFJ, Familienministerium, BMFSFJ]}
+  - {slug: bmg, name: Bundesministerium für Gesundheit, actor_kind: authority, aliases: [BMG]}
+  - {slug: diakonie-rosenau, name: Diakonisches Werk des Evang.-Luth. Dekanatsbezirks Rosenau, actor_kind: provider, aliases: [Diakonie Rosenau, Diakonisches Werk Rosenau]}
+  - {slug: diakonie-jugendhilfe-moosbach, name: Diakonie Kinder- und Jugendhilfe Moosbach, actor_kind: provider, aliases: [Kinder- und Jugendhilfe Moosbach]}
+  - {slug: brk-moosbach, name: BRK Kreisverband Moosbach, actor_kind: provider, aliases: [BRK Moosbach, Bayerisches Rotes Kreuz Moosbach, Rotes Kreuz Moosbach]}
+  - {slug: lebenshilfe-moosbach, name: Lebenshilfe Moosbach, actor_kind: provider, aliases: [Lebenshilfe, OBA Lebensweg]}
+  - {slug: awo-seniorenzentrum-moosbach, name: AWO-Seniorenzentrum Moosbach, actor_kind: provider, aliases: [AWO Moosbach, AWO Oberbayern]}
+  - {slug: hospizkreis-moosbach, name: Hospizkreis im Landkreis Moosbach, actor_kind: provider, aliases: [Hospizkreis]}
+  - {slug: nachbarschaftshilfe-warnau, name: Nachbarschaftshilfe Warnau, actor_kind: provider}
+  - {slug: krankenhaus-achenried, name: Krankenhaus Achenried, actor_kind: provider, aliases: [Klinikum Achenried, KH Achenried]}
+  - {slug: erzbistum-muenchen-freising, name: Erzbistum München und Freising, actor_kind: church, aliases: [Erzdiözese München und Freising, Erzbistum]}
+  - {slug: dekanat-moosbach, name: Dekanat Moosbach, actor_kind: church}
+  - {slug: pfarrverbaende-dekanat-moosbach, name: Pfarrverbände im Dekanat Moosbach, actor_kind: church, aliases: [Pfarrverbände]}
+  - {slug: dekanat-bad-auen, name: Evang.-Luth. Dekanat Bad Auen, actor_kind: church, aliases: [Dekanat Bad Auen, Evangelisch im Vorland]}
+  - {slug: evang-gemeinden-moosbach, name: Evangelische Kirchengemeinden im Raum Moosbach, actor_kind: church}
+  - {slug: regionalentwicklung-vorland, name: Regionalentwicklung Vorland (LAG LEADER), actor_kind: funder, aliases: [Regionalentwicklung Vorland, LAG Vorland]}
+  - {slug: lokale-projekttraeger, name: Lokale Projektträger (LEADER), actor_kind: other}
+  - {slug: rvv, name: Regionaler Verkehrsverbund Vorland, actor_kind: provider, aliases: [RVV]}
+  - {slug: statistik-bayern, name: Bayerisches Landesamt für Statistik, actor_kind: authority, aliases: [Landesamt für Statistik, LfStat]}
+  - {slug: tagblatt-moosbach, name: Tagblatt (Region Moosbach), actor_kind: media, aliases: [Moosbacher Tagblatt, Tannseer Zeitung, Holzbrunnner Tagblatt]}
+
+forums:
+  - {slug: sozialbeirat, name: Sozialbeirat des Landkreises Moosbach, actor_kind: forum, aliases: [Sozialbeirat]}
+  - {slug: netzwerk-ehrenamt, name: Netzwerk Ehrenamt, actor_kind: forum}
+  - {slug: netzwerk-quartiersmanagement, name: Netzwerk Quartiersmanagement, actor_kind: forum}
+  - {slug: netzwerk-integration, name: Netzwerk Integration, actor_kind: forum}
+  - {slug: verbund-psychische-gesundheit, name: Verbund Psychische Gesundheit Region 21, actor_kind: forum, aliases: [Verbund Psychische Gesundheit]}
+  - {slug: jugendhilfeausschuss, name: Jugendhilfeausschuss des Landkreises Moosbach, actor_kind: forum, aliases: [Jugendhilfeausschuss]}
+  - {slug: gesundheitsregionplus, name: GesundheitsregionPlus Landkreis Moosbach, actor_kind: forum, aliases: [GesundheitsregionPlus, Gesundheitsregion Plus]}
+  - {slug: gsv-gremium, name: "Gremium Gesundheits-, Sozial- und Versorgungsplanung (Bezirk Oberbayern)", actor_kind: forum, aliases: [GSV, GSV-Gremium]}
+  - {slug: kreistag-moosbach, name: Kreistag Moosbach, actor_kind: forum, aliases: [Kreistag]}
+  - {slug: bezirkstag-oberbayern, name: Bezirkstag Oberbayern, actor_kind: forum, aliases: [Bezirkstag]}
+
+programmes:
+  - {slug: nachbarschaftslotsen, name: Interkommunale Nachbarschaftslotsen, actor_kind: programme, aliases: [Nachbarschaftslotsen, Nachbarschaftslotse, Soziallotsen, Lotsenprojekt]}
+  - {slug: sela, name: Selbstbestimmt Leben im Alter (SeLA), actor_kind: programme, aliases: [SeLA]}
+  - {slug: pflegesonah, name: PflegesoNah – Pflege im sozialen Nahraum, actor_kind: programme, aliases: [PflegesoNah, Pflege im sozialen Nahraum]}
+  - {slug: leader, name: LEADER, actor_kind: programme}
+  - {slug: esf-plus, name: ESF Plus, actor_kind: programme, aliases: [ESF+, Europäischer Sozialfonds Plus]}
+  - {slug: mobilitaetskonzept-moosbach, name: Mobilitätskonzept Landkreis Moosbach, actor_kind: programme, aliases: [Mobilitätskonzept]}
+  - {slug: wanderbus, name: RVV Wanderbus, actor_kind: programme, aliases: [Wanderbus]}
+  - {slug: gemeindeschwester-plus, name: Gemeindeschwester plus (Rheinland-Pfalz), actor_kind: peer, aliases: [Gemeindeschwester plus, Gemeindeschwesterplus]}
+  - {slug: community-nursing, name: Community Nursing (Österreich), actor_kind: peer, aliases: [Community Nurses, Community Nursing]}
+  - {slug: praeventionsketten, name: Kommunale Präventionsketten, actor_kind: peer, aliases: [Präventionsketten]}
+  - {slug: grundsicherungsgeld, name: Grundsicherungsgeld (SGB II), actor_kind: programme, aliases: [Bürgergeld, Grundsicherung für Arbeitsuchende]}
+
+offices:
+  - {slug: landrat-moosbach, name: Landrat (Landkreis Moosbach), aliases: [Landrat]}
+  - {slug: dekan-moosbach, name: Dekan (Dekanat Moosbach)}
+  - {slug: sozialwerkdirektor, name: Sozialwerkdirektor (Erzdiözese München und Freising), aliases: [Sozialwerkdirektor, Sozialwerkdirektorin]}
+  - {slug: jugendamtsleitung-moosbach, name: Jugendamtsleitung Moosbach, aliases: [Jugendamtsleitung, Leitung des Jugendamts]}
+  - {slug: jobcenterleitung-moosbach, name: Jobcenterleitung Moosbach, aliases: [Jobcenterleitung]}
+  - {slug: buergermeister-bad-wiesenau, name: Erster Bürgermeister Bad Wiesenau}
+  - {slug: buergermeister-bergzell, name: Erster Bürgermeister Bergzell}
+  - {slug: buergermeister-fichtenau, name: Erster Bürgermeister Fichtenau}
+  - {slug: buergermeister-gundau, name: Erster Bürgermeister Gundau a. Tannsee}
+  - {slug: buergermeister-hausried, name: Erster Bürgermeister Hausried}
+  - {slug: buergermeister-holzbrunnen, name: Erster Bürgermeister Holzbrunnen}
+  - {slug: buergermeister-irlenberg, name: Erster Bürgermeister Irlenberg}
+  - {slug: buergermeister-krainthal, name: Erster Bürgermeister Krainthal}
+  - {slug: buergermeister-moosbach, name: Erster Bürgermeister Moosbach}
+  - {slug: buergermeister-otterling, name: Erster Bürgermeister Otterling}
+  - {slug: buergermeister-rottau-eggen, name: Erster Bürgermeister Rottau-Eggen}
+  - {slug: buergermeister-schilfsee, name: Erster Bürgermeister Schilfsee}
+  - {slug: buergermeister-tannsee, name: Erster Bürgermeister Tannsee}
+  - {slug: buergermeister-vallried, name: Erster Bürgermeister Vallried}
+  - {slug: buergermeister-wallkirchen, name: Erster Bürgermeister Wallkirchen}
+  - {slug: buergermeister-warnau, name: Erster Bürgermeister Warnau}
+  - {slug: buergermeister-weihern, name: Erster Bürgermeister Weihern}

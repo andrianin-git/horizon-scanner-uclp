@@ -1,0 +1,112 @@
+# The profile: what this scanner watches, for whom, and how it sorts what it finds.
+# This file and its neighbours in data/ are the only places a scanner's subject lives.
+# The values below are placeholders that let a fresh clone start. Replace them.
+#
+# The texts under `scanner` and `prompt` go into the model prompts, so write them the way
+# you would brief a careful analyst. English or German both work.
+
+scanner:
+  # Shown in the interface and on the sign-in page.
+  name: Horizont-Scanner
+  region: ""                      # short label under the name, e.g. a place or a field
+  subtitle: "Was sich bewegt, wer mit wem, welche Fristen kommen"
+
+  # "You are the analyst of a horizon scanner for <subject>."
+  subject: CHANGE ME — the field and the area you scan
+  # What relevance and consequence are scored against: the thing your readers care about.
+  focus: CHANGE ME — the area, organisation or system in focus
+  # Optional: one paragraph of background — the places, levels and actors that matter.
+  context: ""
+  readers: CHANGE ME — who reads the scanner
+  # Optional but worth having: the one question the scanner serves.
+  guiding_question: ""
+  # Optional: what counts as change, e.g. "change in mandates, money, staffing and rules".
+  change: ""
+
+# Optional sharpening of the prompts. Everything here has a neutral default; the more
+# precisely you fill it in, the less noise the scanner lets through.
+prompt:
+  # Kinds of development that are signals, one per line.
+  signals: []
+  # What is never a signal, as one sentence fragment.
+  not_signals: ""
+  # relevance_high: "about a place, service or body in the focus area"
+  # relevance_medium: "a wider development with a clear effect on the focus area"
+  # consequence: "A new duty, a budget cut, a closure = 0.8+; a single event = 0.3; a routine notice = 0.1."
+  # entity_examples:
+  #   places: "…"
+  #   organisations: "…"
+  #   forums: "…"
+  #   programmes: "…"
+  #   offices: "…"
+  # chain_examples: "a change at one level, then its effect at the next"
+  # judge_guidance: |
+  #   - Rules for reading signals against your questions, one per line.
+  # scout_sources: "the kinds of publisher the weekly source scout may propose"
+  # scout_never: "kinds of site it must never propose"
+
+# The note at the end of the weekly report, written to be forwarded.
+weekly_note:
+  label: Wochennotiz
+  caption: ""                     # e.g. "Wochennotiz an die Geschäftsführung"
+  recipient: the scanner's readers
+
+# Where the weekly source scout searches from.
+search:
+  country: DE
+  # region: Bavaria
+  # city: München
+  timezone: Europe/Berlin
+
+# Layers: the groups your sources fall into. Every source belongs to exactly one, and the
+# report is organised by them. `always_judged: true` marks layers that are read against the
+# monitoring questions even when they score low on relevance (peer cases, upstream levels).
+layers:
+  - {code: kern, label: Kernfeld}
+  - {code: behoerden, label: Behörden & Politik}
+  - {code: verbaende, label: Verbände & Zivilgesellschaft}
+  - {code: forschung, label: Forschung & Daten}
+  - {code: medien, label: Medien}
+  - {code: vergleich, label: Vergleichsfälle, always_judged: true}
+
+# Scopes: the level a source speaks for. `local: true` scopes are extracted first when a
+# cycle reaches its extraction cap.
+scopes:
+  - {code: lokal, local: true}
+  - {code: regional}
+  - {code: national}
+  - {code: international}
+
+# Topics, grouped into families. The extractor may only use these codes. `keywords` are
+# used in mock mode only (no API key); without them a topic fires on the words of its label.
+topics:
+  - family: gesellschaft
+    label: Gesellschaft
+    topics:
+      - {code: demografie, label: Demografie & Bevölkerung, keywords: [demograf, bevölkerung, alterung]}
+      - {code: teilhabe, label: Teilhabe & Zusammenhalt, keywords: [teilhabe, zusammenhalt, ehrenamt]}
+  - family: technologie
+    label: Technologie
+    topics:
+      - {code: digitalisierung, label: Digitalisierung & KI, keywords: [digital, künstliche intelligenz, software]}
+  - family: wirtschaft
+    label: Wirtschaft & Finanzen
+    topics:
+      - {code: finanzierung, label: Finanzierung & Förderung, keywords: [haushalt, förder, zuschuss, budget, finanzierung]}
+      - {code: personal, label: Personal & Fachkräfte, keywords: [fachkräfte, personalmangel, stellen]}
+  - family: umwelt
+    label: Umwelt
+    topics:
+      - {code: klima, label: Klima & Ressourcen, keywords: [klima, energie, nachhaltig]}
+  - family: politik
+    label: Politik & Recht
+    topics:
+      - {code: regulierung, label: Gesetze & Regulierung, keywords: [gesetz, verordnung, richtlinie]}
+      - {code: steuerung, label: Zuständigkeiten & Gremien, keywords: [zuständig, gremium, ausschuss, beschluss]}
+
+# Optional: replace the built-in German keyword rules of mock mode.
+# mock:
+#   not_a_signal: [fußball, konzert, wetter]
+#   forward: [plant, soll, künftig]
+#   signal_types:
+#     budget: [haushalt, etat]

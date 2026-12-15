@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+/*
+ * Think Tank palette: white ground, navy ink, a light mint for sheets and selection, a mint for
+ * hover and the active view, and a yellow marker for what is new in the chosen period.
+ * No other hues: layers and actor kinds are told apart by name and position, not by colour.
+ * The dark theme swaps ground and ink; the sidebar is navy in both.
+ */
+@theme static {
+  --color-bg: #ffffff;
+  --color-sheet: #dfeef0;
+  --color-ink: #17233d;
+  --color-mut: #505a70;
+  --color-rule: rgb(23 35 61 / 0.22);
+  --color-track: rgb(23 35 61 / 0.16);
+  --color-mint: #a5d6db;
+  --color-mark: #fff78b;
+  --color-navy: #17233d;
+  --color-side: #17233d;
+  --color-side-ink: #ffffff;
+  --color-side-mut: #b3c0cf;
+
+  --font-sans: "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #17233d;
+  --color-sheet: #22335a;
+  --color-ink: #f3f7f8;
+  --color-mut: #b3c0cf;
+  --color-rule: rgb(255 255 255 / 0.24);
+  --color-track: rgb(255 255 255 / 0.2);
+  --color-side: #0e1729;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: 2px;
+}
+
+/* ---- shell: navy sidebar that stays in view, pages to the right ------------------------------ */
+.shell {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-side-mut) transparent;
+  background: var(--color-side);
+  color: var(--color-side-ink);
+  --color-mut: var(--color-side-mut);
+}
+.side-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15.5px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.side-nav a:hover,
+.side-nav a[aria-current="page"] {
+  background: var(--color-mint);
+  color: var(--color-navy);
+}
+.side-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+.page {
+  min-width: 0;
+  padding: 30px 40px 64px;
+}
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+    height: auto;
+  }
+  .side-nav {
+    flex-direction: row !important;
+    overflow-x: auto;
+  }
+  .side-nav a {
+    white-space: nowrap;
+  }
+  .page {
+    padding: 22px 16px 48px;
+  }
+}
+
+/* ---- type ------------------------------------------------------------------------------------- */
+/* Section and column headings: small tracked capitals. */
+.cap {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  line-height: 18px;
+}
+.mut {
+  color: var(--color-mut);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+/* A line of facts about one thing (source, layer, date): set apart by space, never by dots or dashes. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 2px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--color-mut);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  background: var(--color-mint);
+  color: var(--color-navy);
+}
+
+/* ---- surfaces ---------------------------------------------------------------------------------- */
+.rule {
+  border-top: 1px solid var(--color-rule);
+}
+.rule-strong {
+  border-top: 2px solid var(--color-ink);
+}
+.sheet {
+  background: var(--color-sheet);
+  padding: 26px 30px 30px;
+}
+@media (max-width: 860px) {
+  .sheet {
+    padding: 18px 16px 22px;
+  }
+}
+
+/* Anything that reacts to the pointer: mint on hover, the sheet colour when it is the chosen one. */
+.hit {
+  transition: background-color 0.15s, color 0.15s;
+}
+.hit:hover:not(:disabled) {
+  background-color: var(--color-mint);
+  color: var(--color-navy);
+}
+.hit:hover:not(:disabled) .mut {
+  color: var(--color-navy);
+}
+.hit[aria-pressed="true"],
+.hit[aria-current="page"],
+.hit[aria-current="true"] {
+  background-color: var(--color-sheet);
+}
+.sheet .hit[aria-pressed="true"],
+.hit.solid[aria-pressed="true"] {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+.sheet .hit[aria-pressed="true"] .mut,
+.hit.solid[aria-pressed="true"] .mut {
+  color: inherit;
+}
+
+/* ---- controls ---------------------------------------------------------------------------------- */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--color-ink);
+}
+.seg button {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.15s, color 0.15s;
+}
+.seg button:hover {
+  background: var(--color-mint);
+  color: var(--color-navy);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+  color: var(--color-navy);
+}
+.btn-pri {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+.btn-small {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+select,
+input[type="search"],
+input[type="text"],
+input[type="url"],
+input[type="password"] {
+  font: inherit;
+  letter-spacing: inherit;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-rule);
+  border-radius: 0;
+  color: var(--color-ink);
+}
+.sheet select,
+.sheet input {
+  background: transparent;
+  border-color: var(--color-ink);
+}
+
+/* New in the chosen period. */
+.new {
+  display: inline-block;
+  background: var(--color-mark);
+  color: var(--color-navy);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.tag {
+  display: inline-block;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* ---- tables ------------------------------------------------------------------------------------ */
+table.data {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14.5px;
+  line-height: 21px;
+}
+table.data th {
+  text-align: left;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 16px 10px 0;
+  border-bottom: 1.5px solid var(--color-ink);
+  white-space: nowrap;
+}
+table.data td {
+  padding: 11px 16px 11px 0;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: top;
+}
+table.data tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Ground-coloured halo behind SVG labels so they stay legible over edges. */
+.halo {
+  paint-order: stroke;
+  stroke: var(--color-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 200ms ease-out both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

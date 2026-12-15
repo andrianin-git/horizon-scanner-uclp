@@ -1,0 +1,27 @@
+# The entity dictionary: the names the scanner should recognise from day one. Empty to
+# start with; organisations, forums, programmes and offices also grow by themselves as
+# the extractor meets new names. Places never do: the extractor may only use the places
+# listed here.
+#
+# places:
+#   - {slug: musterstadt, name: Musterstadt, aliases: [Stadt Musterstadt], core: true}
+#     # core: true = a unit the scanner should cover with a source of its own. The source
+#     # view shows coverage per core place and the weekly scout looks there first.
+# organisations:
+#   - {slug: beispiel-ev, name: Beispiel e.V., actor_kind: provider, aliases: [Beispielverein]}
+# forums:
+#   - {slug: fachbeirat, name: Fachbeirat, actor_kind: forum}
+# programmes:
+#   - {slug: foerderprogramm-x, name: Förderprogramm X, actor_kind: programme}
+# offices:
+#   - {slug: geschaeftsfuehrung-beispiel, name: Geschäftsführung Beispiel e.V.}
+#     # Offices are roles, never people. The scanner stores no personal names.
+#
+# actor_kind places an entity in the network view:
+#   authority | provider | forum | church | funder | programme | media | peer | other
+
+places: []
+organisations: []
+forums: []
+programmes: []
+offices: []

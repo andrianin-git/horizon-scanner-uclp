@@ -1,0 +1,45 @@
+- slug: lk-moosbach-presse
+  name: Landratsamt Moosbach — Pressemitteilungen
+  layer: landkreis
+  authority: high
+  scope: landkreis
+  places: [Landkreis Moosbach]
+  method: rss
+  url: https://www.landkreis-moosbach.test/rss/presse
+  homepage: https://www.landkreis-moosbach.test/presse
+  priority: core
+- slug: tagblatt-moosbach
+  name: Tagblatt — Region Moosbach
+  layer: medien
+  authority: medium
+  scope: landkreis
+  places: [Landkreis Moosbach]
+  method: rss
+  url: https://www.tagblatt.test/lokales/region-moosbach/rssfeed.rdf
+  priority: core
+- slug: wallkirchen-sitzungen
+  name: Gemeinde Wallkirchen — Sitzungskalender
+  layer: gemeinden
+  authority: high
+  scope: gemeinde
+  places: [Wallkirchen]
+  method: page
+  url: https://www.wallkirchen.test/sitzungen
+  priority: core
+- slug: sozialwerk-muenchen-newsletter
+  name: Sozialwerk München-Freising — Newsletter
+  layer: wohlfahrt
+  authority: high
+  scope: bezirk
+  method: newsletter
+  homepage: https://www.sozialwerk-muenchen.test/newsletter
+  priority: thematic
+- slug: q-wallkirchen
+  name: Google News — Wallkirchen
+  layer: medien
+  authority: medium
+  scope: gemeinde
+  places: [Wallkirchen]
+  method: query
+  query: '"Wallkirchen" (Gemeinderat OR Haushalt OR Pflege)'
+  priority: thematic

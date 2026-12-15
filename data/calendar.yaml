@@ -1,0 +1,15 @@
+# Known dates: meetings, deadlines and watch windows you want on the calendar from the
+# start. Empty to start with; the scanner adds every event and deadline it extracts.
+#
+# - slug: haushaltsberatung-2027          # unique
+#   kind: event                           # event | deadline | window
+#   start: 2027-01-20                     # event: start · window: start and end
+#   name_de: "Haushaltsberatung"
+#   note_de: "Warum dieser Termin zählt."
+#   place: musterstadt                    # optional: a place slug from entities.yaml
+# - slug: foerderaufruf-frist
+#   kind: deadline
+#   deadline: 2027-03-31
+#   name_de: "Antragsfrist Förderprogramm X"
+
+[]
