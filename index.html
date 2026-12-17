@@ -592,7 +592,16 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
 #mainNav a{white-space:nowrap}
 @media(min-width:841px) and (max-width:1400px){#mainNav a i{display:none}}
 @media(min-width:841px) and (max-width:1200px){.navLong{display:none}.navShort{display:inline}}
-@media(min-width:1001px) and (max-width:1300px){#theme span{display:none}#theme{width:35px;height:35px}}
+#theme{height:44px;border-radius:8px;width:44px}
+.themeTrack{display:flex;align-items:center;background:#81778f;width:44px;height:24px;border-radius:12px;padding:3px;transition:background-color .18s}
+.themeKnob{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:white;color:#514464;transition:transform .18s ease-out}
+.themeKnob svg{width:13px;height:13px;stroke-width:2}
+#theme[aria-checked=false] [data-icon=moon],#theme[aria-checked=true] [data-icon=sun]{display:none}
+#theme[aria-checked=true] .themeTrack{background:var(--brand-light)}
+#theme[aria-checked=true] .themeKnob{transform:translateX(20px);color:#5522ac}
+#theme:hover .themeTrack{background:var(--accent)}
+@media(max-width:380px){#header .brand svg{width:clamp(96px,calc(100vw - 245px),135px)}}
+@media(forced-colors:active){.themeTrack{outline:1px solid ButtonText}.themeKnob{outline:2px solid ButtonText}}
 @media print{.source,.qBrief li::marker{color:#542094}}
 /* Light theme, the default. The base styles above are the dark theme; these rules apply when <html data-theme="light">. */
 @media screen{
@@ -602,8 +611,8 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
   --line:#e4e1ea;--surface:#fff;--page:#fff;--raised:#f4f2f8;
   --body:#3b3547;--border:#cfc9da;--tint:#f1ebfc;--hover:#f6f4fa;--warn:#a8450a;
   --tone-opportunity:#7a35e0;--tone-risk:#c4560f;--tone-mixed:#0b78b4;
-  --r-ring:#b9a5da;--r-ring-inner:#d3c6e8;--r-dots:#b9a5da;--r-axis:#d3c6e8;--r-tick:#a58cce;--r-tick-minor:#d3c6e8;
-  --r-core:#6a1fd6;--r-core-line:#6a1fd6;--r-core-text:#fff;--r-mixed:#fff;--r-wash:0;--pin-line:#8a6cc0;--pin-site:#6a1fd6;
+  --r-ring:#b49adf;--r-ring-inner:#bfaae5;--r-dots:#9070c8;--r-axis:#bca2e1;--r-tick:#9372cc;--r-tick-minor:#c8b4e9;
+  --r-core:#6a1fd6;--r-core-line:#6a1fd6;--r-core-text:#fff;--r-mixed:#fff;--r-wash:.91;--pin-line:#8a6cc0;--pin-site:#6a1fd6;
   --heat0:#f4f2f8;--heat1:#e6dcfa;--heat2:#cbb4f3;--heat3:#8a55dc;--heat4:#6f2fd0;--heat5:#4f179e;
   --heat-none:#5f586d;--heat-low:#1d1826;--heat-high:#fff;
   scrollbar-color:#c9c3d4 transparent
@@ -624,19 +633,34 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
 /* Radar and globe: flat white, no glow or texture */
 [data-theme=light] .chart{background:#fff}
 [data-theme=light] .chart:before{display:none}
+/* Keep the dot field inside the plotting area, clear of the legend and controls. */
+[data-theme=light] #radar{background:radial-gradient(ellipse closest-side,#e9dfff 0%,#f5f0ff 56%,#fcfaff 86%,transparent 100%)}
+[data-theme=light] #radar:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle,#7242bf39 .8px,transparent 1.15px) center / 18px 18px;
+  mask-image:radial-gradient(ellipse 68% 57% at center,#000 15%,#000d 63%,transparent 100%);
+}
+[data-theme=light] #radar>svg{position:relative}
+[data-theme=light] #radar .rangeDots{stroke-linecap:round;stroke-dasharray:.65 5.35;opacity:.56}
+[data-theme=light] #radar .coreGlow{display:block;fill:#7020d6;opacity:.09}
+.coreGlow{display:none}
+@media(max-width:590px){
+  [data-theme=light] #radar:before{background-size:15px 15px;opacity:.72}
+  [data-theme=light] #radar .rangeDots{opacity:.43}
+}
 [data-theme=light] :is(#legend button,.segmented button){color:var(--body)}
 [data-theme=light] :is(#legend button,.segmented button):hover{background:var(--hover)}
 [data-theme=light] #legend button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
 [data-theme=light] .glyph.Mixed{background:linear-gradient(90deg,var(--tone) 50%,#fff 50%)}
 [data-theme=light] .segmented{background:#fff;border-color:var(--border)}
 [data-theme=light] :is(.segmented,.qControls .segmented) button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
-[data-theme=light] .signalMark .labelTint{fill-opacity:.12}
-[data-theme=light] .signalMark:is(:hover,:focus-visible,.hot) .labelTint{fill-opacity:.26}
+[data-theme=light] .signalMark .labelTint{fill:color-mix(in srgb,var(--tone) 12%,white);fill-opacity:1}
+[data-theme=light] .signalMark:is(:hover,:focus-visible,.hot) .labelTint{fill:color-mix(in srgb,var(--tone) 26%,white);fill-opacity:1}
 [data-theme=light] .signalMark .nodeLabel{fill:var(--ink)}
-[data-theme=light] .signalMark .halo{opacity:0}
+[data-theme=light] .signalMark .halo{opacity:.095}
 [data-theme=light] .signalMark:is(:hover,:focus-visible,.hot) .halo{opacity:.2}
 [data-theme=light] #radar .sector{fill:#5f586d}
-[data-theme=light] .radiusLabel{fill:#5b4a78;stroke:#fff}
+[data-theme=light] .radiusLabel{fill:#50376f;stroke:#f8f4ff;stroke-width:5px;stroke-opacity:.88}
 [data-theme=light] .mapTools{background:#fff;border-color:var(--border)}
 [data-theme=light] .mapTools .icon{color:var(--body)}
 [data-theme=light] .pinCore{border-color:#fff;box-shadow:0 0 0 1px var(--tone)}
@@ -689,6 +713,110 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
 [data-theme=light] .rTags button:hover{background:#e6dcfa}
 [data-theme=light] .rUse{border-color:var(--border)}
 [data-theme=light] .rRow[data-target]{background:var(--tint)}
+}
+
+/* The original macro trend navigation with a second level for the expanded question set. */
+.questionList .topicBtn{align-items:center;padding:17px 12px;gap:13px}
+.questionList .topicBtn b{font-size:16px;line-height:1.25;font-weight:550}
+.questionList .topicBtn>svg:first-child{display:block;flex:none;color:var(--muted)}
+.questionList .topicBtn[aria-current=true]>svg{color:var(--accent)}
+.topicBtn span{min-width:0}
+.topicBtn small{line-height:1.4}
+.trendTopics{display:flex;flex-wrap:wrap;gap:0 24px;padding:0 28px;border-bottom:1px solid var(--line)}
+.trendTopics button{position:relative;min-height:52px;padding:9px 0;min-width:0;max-width:100%;font-size:14px;line-height:1.35;font-weight:550;color:var(--muted);overflow-wrap:anywhere;text-align:left}
+.trendTopics button:hover,.trendTopics button[aria-current=true]{color:var(--accent)}
+.trendTopics button[aria-current=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
+.qPanel .qHero.hasPlot{grid-template-columns:minmax(0,1fr) 206px}
+.qPanel .qHero h2{font-size:clamp(24px,2vw,31px);line-height:1.19;letter-spacing:-.65px}
+[data-theme=light] .qPanel .qHero{background:radial-gradient(ellipse at 94% 12%,#eee6ff,transparent 72%),#fcfbff}
+[data-theme=light] .miniRadar .guideRing{stroke:#af95dd}
+[data-theme=light] .miniRadar:hover .guideRing{stroke:var(--accent)}
+.qGraphic .miniRadar{max-width:156px;margin:-8px auto 0}
+.qGraphic .qJump{gap:12px}
+.qGraphic .qJump button{gap:4px;min-height:28px}
+.answerHead{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin-bottom:12px}
+.qSection .answerHead h3,.answerHead .qStatus{margin:0}
+#qMobile>svg:first-child{color:var(--accent)}
+@media(max-width:1150px){
+ .questionList .topicBtn{padding:14px 8px;gap:9px}
+ .questionList .topicBtn b{font-size:15px}
+ .topicBtn small{font-size:12px}
+ .qPanel .qHero.hasPlot{grid-template-columns:minmax(0,1fr) 165px}
+ .qGraphic .miniRadar{max-width:140px}
+ .qGraphic .qJump{gap:4px 10px}
+ .qGraphic .qJump button svg:last-child{display:none}
+ .trendTopics{padding:0 20px;column-gap:18px}
+}
+@media(min-width:841px) and (max-width:990px){
+ .questionList .topicBtn>svg:last-child{display:none}
+ .qPanel .qHero.hasPlot{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media(max-width:610px){
+ .qPanel .qHero.hasPlot{grid-template-columns:minmax(0,1fr)}
+ .qPanel .qHero h2{font-size:22px}
+ .trendTopics{padding:0 16px;column-gap:16px}
+ .trendTopics button{min-height:44px;font-size:13px}
+ .qGraphic .qJump{gap:18px}
+ .qGraphic .qJump button{min-height:34px}
+ .answerHead{display:grid}
+ .trendTopics:has(>button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ .trendTopics button{justify-content:flex-start}
+}
+@media(max-width:355px){
+ .brand svg{width:104px}
+ .headerActions{gap:1px}
+ #brief{padding:0 7px}
+ .qControls{gap:4px}
+ .qControls .segmented button,.qControls .secondary{padding-inline:6px}
+ #mainNav a{font-size:12px}
+ .qPanel .qHero h2{font-size:21px}
+ .qHeroActions{gap:8px}
+ .trendTopics{padding-inline:12px;column-gap:10px}
+ .qLayout .qSection,.qLayout .qPane{overflow-wrap:anywhere}
+}
+
+/* Compact, grouped question directory */
+.qDirectory{--theme-width:clamp(214px,20vw,300px);--inset:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.directoryHead,.directoryGroup{display:grid;grid-template-columns:var(--theme-width) minmax(0,1fr)}
+.directoryHead{grid-template-columns:var(--theme-width) minmax(0,1fr) 96px;align-items:center;min-height:40px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--muted);font-size:13px;font-weight:600}
+.directoryHead span{padding-left:var(--inset)}
+.directoryHead span:last-child{padding:0}
+.directoryGroup{border-top:1px solid var(--line)}
+.directoryGroup h2{display:flex;align-items:flex-start;gap:11px;padding:12px 14px 12px var(--inset);color:var(--ink);font-size:15px;font-weight:600;line-height:1.36;letter-spacing:-.15px;background:color-mix(in srgb,var(--accent) 3%,var(--surface))}
+.directoryGroup h2 svg{color:var(--accent)}
+.directoryGroup ul{margin:0;padding:0;list-style:none;border-left:1px solid var(--line)}
+.directoryGroup li+li{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.directoryGroup a{display:grid;grid-template-columns:minmax(0,1fr) 52px 16px;gap:12px;align-items:center;min-height:42px;padding:8px 16px 8px var(--inset);font:500 14.5px/1.38 var(--reading);text-decoration:none;overflow-wrap:anywhere}
+.directoryGroup a>svg{color:var(--muted)}
+.directoryCount{display:flex;align-items:center;gap:6px;color:var(--muted);font:500 13px DM,sans-serif;font-variant-numeric:tabular-nums}
+.directoryGroup a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--accent);outline-offset:-3px}
+.directoryGroup a:is(:hover,:focus-visible) :is(.directoryCount,svg){color:var(--accent)}
+.qControls{flex-shrink:0}
+@media(max-width:1150px){
+ .qControls .segmented button{padding-inline:10px}
+ .qDirectory{--inset:14px}
+ .directoryGroup a{font-size:14px}
+}
+@media(max-width:840px){
+ .directoryHead{display:none}
+ .directoryGroup{display:block}
+ .directoryGroup:first-of-type{border-top:0}
+ .directoryGroup ul{border:0}
+ .directoryGroup h2{align-items:center;padding:10px var(--inset);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+ .directoryGroup a{grid-template-columns:minmax(0,1fr) 32px 14px;padding:11px var(--inset);gap:8px}
+ .directoryCount{gap:4px}
+}
+@media(max-width:610px){
+ .qControls .segmented button{padding-inline:8px}
+ .qControls{gap:6px}
+ .qDirectory{--inset:12px;border-radius:12px}
+}
+@media(max-width:390px){
+ .qControls .segmented button{padding-inline:6px}
+ .qControls .secondary{padding-inline:8px}
+}
+@media(max-width:355px){
+ .qControls .segmented button,.qControls .secondary{padding-inline:5px;font-size:12px}
 }
 </style>
 </head>
@@ -808,7 +936,9 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
       <a href="#globe" data-mode="globe"><i data-icon="globe"></i><span class="navLong">Best-in-class globe</span><span class="navShort">Globe</span></a>
     </nav>
     <div class="headerActions">
-      <button class="guide flat" id="theme"></button>
+      <button class="flat" id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+        <span class="themeTrack" aria-hidden="true"><span class="themeKnob"><i data-icon="sun"></i><i data-icon="moon"></i></span></span>
+      </button>
       <button class="guide flat" id="guide" title="How to use this scanner" aria-label="Scan guide"><i data-icon="help"></i><span>Guide</span></button>
       <button class="primary" id="brief"><i data-icon="bookmark"></i>Board brief <span id="count">0</span></button>
     </div>
@@ -818,7 +948,7 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
       <div><h1 id="title"></h1><p id="subtitle"></p></div>
       <div id="qControls" class="qControls" hidden></div>
       <div class="filters">
-        <div class="searchbox"><i data-icon="search"></i><input id="search" placeholder="Search signals" type="search" aria-label="Search by signal, place or force"><kbd>/</kbd></div>
+        <div class="searchbox"><i data-icon="search"></i><input id="search" placeholder="Search signals" type="search" aria-label="Search by signal, year, place or force"><kbd>/</kbd></div>
         <label class="dropdown" id="forceBox"><i data-icon="sliders"></i><span id="forceText">All forces</span><i data-icon="down"></i><select id="force" aria-label="Disruption force"></select></label>
         <label class="dropdown" id="timeBox"><i data-icon="clock"></i><span id="timeText">All horizons</span><i data-icon="down"></i><select id="time" aria-label="Time to possible NHS impact"></select></label>
       </div>
@@ -859,207 +989,550 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
   <script>
   const forces = ['Wealth distribution','Education','Infrastructure','Government','Geopolitics','Economy','Public health','Demographics','Environment','Media and telecommunications','Technology'];
 const signals = [
-{title:'When the heat warning arrives',place:'Europe',date:'Jun 2026',kind:'Public health guidance',forces:[8,6,0],band:0,
-observed:'WHO/Europe issued updated guidance linking heat warnings to planned action by health services, cities and communities.',
-source:'WHO/Europe · Heat–health action plans',url:'https://www.who.int/europe/publications/i/item/9789289062930',
-up:'An agreed trigger could bring forward welfare calls and home visits before demand reaches urgent care.',
-down:'An alert offers little protection to someone in an overheating flat who cannot travel to a cooler place.',
-transfer:'Local housing teams know the buildings. Community teams know many of the residents. A response depends on their ability to act together.',
-ask:'If a heat alert arrived on Friday afternoon, who could reach the people at greatest risk before the weekend?',
-watch:'Compare time from alert to first contact by neighbourhood and housing type.'},
-{title:'The hospital bed moves home',place:'Singapore',date:'Jan 2025',kind:'Ministry capacity report',forces:[6,5,0,10],band:0,
-observed:'Singapore’s Ministry of Health reported around 185 Mobile Inpatient Care at Home beds in December 2024, with an average stay of six days.',
-source:'Singapore Ministry of Health · MIC@Home capacity',url:'https://www.moh.gov.sg/newsroom/length-of-stay-in-transitional-care-facilities-and-capacity-expansion-of-mobile-inpatient-care---home-programme/',
-up:'Some patients could recover in familiar surroundings while acute beds remain available for others.',
-down:'A service could appear cheaper by shifting overnight supervision, heating costs and lost earnings onto families.',
-transfer:'Singapore’s financing and housing conditions differ. Test eligibility and carer support across local households before extrapolating capacity.',
-ask:'Would we expand hospital-at-home if it released beds but increased unpaid care among households least able to absorb it?',
-watch:'Review days at home alongside carer hours, unplanned returns and reasons for declining the offer.'},
-{title:'One flood interrupts a national supply',place:'United States',date:'Oct 2024',kind:'Regulator incident report',forces:[8,2,5],band:0,
-observed:'After Hurricane Helene disrupted Baxter’s North Cove facility, the FDA listed three additional fluid products in shortage.',
-source:'US FDA · 11 October roundup',url:'https://www.fda.gov/news-events/press-announcements/fda-roundup-october-11-2024',
-up:'A shared view of production sites could help trusts identify critical products that need an alternative supply route.',
-down:'Several apparently independent contracts may depend on the same plant, leaving multiple trusts exposed at once.',
-transfer:'Local exposure depends on the actual manufacturing sites behind NHS contracts. The US event supplies a test case.',
-ask:'Which essential products would run short across several partners if one production site went offline?',
-watch:'Ask procurement partners to map production sites for one critical product and test the time to switch.'},
-{title:'A network retires before the alarm does',place:'Australia',date:'Aug 2024',kind:'Government transition notice',forces:[9,2,10],band:0,
-observed:'Australia warned that retiring 3G could affect personal medical alarms as well as mobile phones. Two network operators delayed their switch-off.',
-source:'Australian Government · 3G switch-off notice',url:'https://www.infrastructure.gov.au/department/media/news/telstra-and-optus-delay-3g-switch',
-up:'A network migration can prompt providers to identify ageing devices and verify that people can still summon help.',
-down:'A resident may discover a compatibility problem only when they need their alarm. Responsibility may sit between the network, council and care provider.',
-transfer:'UK network timetables and equipment differ. The transferable practice is to test the entire alarm journey with its user.',
-ask:'Which partner can confirm that a resident’s call reaches a responder after the network changes?',
-watch:'Track untested alarms by provider and the number of households needing a supported replacement.'},
-{title:'A neighbourhood organises around ageing',place:'Japan',date:'2025 reference point',kind:'National care model',forces:[7,6,3],band:2,
-observed:'Japan’s health ministry describes a community care model that brings housing, medical care, long-term care, prevention and daily support together for older residents.',
-source:'Japan MHLW · Community-based integrated care',url:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/chiiki-houkatsu/index.html',
-up:'A neighbourhood contact could help an older person resolve a housing or support problem before it becomes a hospital admission.',
-down:'A referral hub could add another handover if it has no capacity to arrange practical help.',
-transfer:'Who funds and provides long-term care differs. Test which NHS, council and voluntary-sector partner can actually close a referral.',
-ask:'What would it take for an older resident living alone to tell their story once and receive practical help?',
-watch:'Follow referrals through to support received and record time spent waiting without help.'},
-{title:'Patient summaries cross borders',place:'European Union',date:'Mar 2025',kind:'Regulation and timetable',forces:[3,4,10],band:1,
-observed:'The EU’s Health Data Space regulation entered into force in March 2025. Its timetable places the first priority data exchanges, including patient summaries, in 2029.',
-source:'European Commission · EHDS timetable',url:'https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en',
-up:'More portable summaries could reduce repeat history-taking when a patient moves between systems.',
-down:'An outdated entry could travel further, and patients may struggle to find someone able to correct it.',
-transfer:'The EU timetable is an overseas reference. A local test could follow one summary across an NHS and community-care boundary.',
-ask:'When two records disagree, can the patient see who can correct the entry before it shapes another decision?',
-watch:'Trace the time from a reported discrepancy to a correction visible to both teams.'},
-{title:'Media literacy enters the classroom',place:'Finland',date:'2020–23 programme',kind:'Education programme',forces:[1,9,6],band:2,
-observed:'Finland’s New Literacies programme supported media literacy and digital skills from early childhood through basic education.',
-source:'Finnish media education agency · New Literacies',url:'https://kavi.fi/en/media-education/',
-up:'Working with schools and libraries could help families assess competing health claims before they reach a consultation.',
-down:'A campaign built around classroom access could miss isolated adults and people who rely on other languages or information channels.',
-transfer:'The Finnish programme addressed broad media skills. An NHS application would need co-design and evaluation with local communities.',
-ask:'Which trusted local partners could help people check a health claim, and who would they still miss?',
-watch:'Test whether participants can find a reliable answer to an unfamiliar claim and explain why they trust it.'},
-{title:'Manufacturing know-how changes hands',place:'South Africa',date:'Sep 2024 milestone',kind:'Technology transfer milestone',forces:[4,1,10,5],band:1,
-observed:'WHO reports that the Cape Town mRNA technology transfer programme completed its first transfer to Biovac in September 2024.',
-source:'WHO · Technology transfer programme',url:'https://www.who.int/initiatives/mrna-technology-transfer-%28mrna-tt%29-programme',
-up:'More regional manufacturing capability could widen future sourcing options and research partnerships.',
-down:'A technology transfer alone may leave purchasing concentrated if qualification, demand or contracts favour incumbents.',
-transfer:'The observed milestone concerns know-how. NHS procurement options depend on subsequent approvals, capacity and purchasing arrangements.',
-ask:'What evidence would make a new production partner a credible option for pooled procurement?',
-watch:'Monitor qualification and procurement milestones alongside announcements of new capacity.'}
-];
-// Each location represents the city, national programme or region described in the evidence.
-const evidence = [
   {
-    title:'Blood deliveries by drone', place:'Rwanda', date:'Apr 2022', kind:'Time series study', forces:[2,10,5], band:1,
-    observed:'A study of 20 Rwandan health facilities linked drone deliveries to a 67% reduction in expired blood units after 12 months. Researchers compared delivery times with estimated road journeys.',
-    source:'Nisingizwe et al. · The Lancet Global Health', url:'https://pubmed.ncbi.nlm.nih.gov/35303465/',
-    up:'Quicker resupply could let remote sites hold less stock while keeping rare blood products within reach.',
-    down:'Weather restrictions or reliance on one operator could leave isolated sites without a reliable fallback.',
-    transfer:'Test the route with the slowest existing service. Model local flight rules, adverse weather and the cost of keeping a road option.',
-    ask:'Where would cutting resupply time change what a hospital can safely keep on site?',
-    watch:'Track urgent delivery times, cancelled flights, expired units and cost per completed delivery.',
-    result:'67% fewer expired blood units at 12 months',
-    idea:'Design replenishment around how long a patient can wait and how quickly stock expires.'
+    "title": "Heat warnings test NHS readiness",
+    "place": "Europe",
+    "date": "Jun 2026",
+    "kind": "Public health guidance",
+    "forces": [
+      8,
+      6,
+      0
+    ],
+    "band": 0,
+    "observed": "WHO/Europe issued updated guidance linking heat warnings to planned action by health services, cities and communities.",
+    "source": "WHO/Europe · Heat–health action plans",
+    "url": "https://www.who.int/europe/publications/i/item/9789289062930",
+    "up": "An agreed trigger could bring forward welfare calls and home visits before demand reaches urgent care.",
+    "down": "An alert offers little protection to someone in an overheating flat who cannot travel to a cooler place.",
+    "transfer": "Local housing teams know the buildings. Community teams know many of the residents. A response depends on their ability to act together.",
+    "ask": "If a heat alert arrived on Friday afternoon, who could reach the people at greatest risk before the weekend?",
+    "watch": "Compare time from alert to first contact by neighbourhood and housing type."
   },
   {
-    title:'Mental health support on the Friendship Bench',place:'Zimbabwe',date:'Dec 2016',kind:'Cluster randomised trial',forces:[1,6,0],band:1,
-    observed:'In Harare, trained and supervised lay workers offered six problem-solving sessions. At six months, participants scored 3.81 on a 14-point symptom scale, compared with 8.90 under enhanced usual care. Lower scores indicate fewer symptoms.',
-    source:'Chibanda et al. · JAMA',url:'https://pubmed.ncbi.nlm.nih.gov/28027368/',
-    up:'Local workers could help people reach mental health support earlier in familiar places.',
-    down:'Moving work into the community without paid supervision or escalation routes could put patients and workers at risk.',
-    transfer:'The trial took place in primary care clinics and most participants were women. Recruit with community partners and design safe supervision before widening access.',
-    ask:'Which responsibilities could a trained community worker take on, and who would be available when someone needs urgent specialist help?',
-    watch:'Compare time to first contact, symptom change, referral completion and supervision hours.',
-    result:'Lower symptom scores after six months',
-    idea:'Budget for clinical supervision alongside the front-line sessions.'
+    "title": "Hospital care moves into the home",
+    "place": "Singapore",
+    "date": "Jan 2025",
+    "kind": "Ministry capacity report",
+    "forces": [
+      6,
+      5,
+      0,
+      10
+    ],
+    "band": 0,
+    "observed": "Singapore’s Ministry of Health reported around 185 Mobile Inpatient Care at Home beds in December 2024, with an average stay of six days.",
+    "source": "Singapore Ministry of Health · MIC@Home capacity",
+    "url": "https://www.moh.gov.sg/newsroom/length-of-stay-in-transitional-care-facilities-and-capacity-expansion-of-mobile-inpatient-care---home-programme/",
+    "up": "Some patients could recover in familiar surroundings while acute beds remain available for others.",
+    "down": "A service could appear cheaper by shifting overnight supervision, heating costs and lost earnings onto families.",
+    "transfer": "Singapore’s financing and housing conditions differ. Test eligibility and carer support across local households before extrapolating capacity.",
+    "ask": "Would we expand hospital-at-home if it released beds but increased unpaid care among households least able to absorb it?",
+    "watch": "Review days at home alongside carer hours, unplanned returns and reasons for declining the offer."
   },
   {
-    title:'Heat alerts trigger citywide action',place:'India',date:'Nov 2018',kind:'Before-and-after study',forces:[8,3,6,9],band:0,
-    observed:'Ahmedabad linked heat forecasts with public warnings and service preparation. A study comparing 2014–15 with an earlier baseline estimated 1,190 deaths averted per year, with a wide 95% confidence interval of 162 to 2,218. Other changes may have contributed.',
-    source:'Hess et al. · Journal of Environmental and Public Health',url:'https://pubmed.ncbi.nlm.nih.gov/30515228/',
-    up:'A common alert could prompt councils, ambulance services and community teams to act before admissions peak.',
-    down:'A broadcast warning could miss residents who are isolated, work outdoors or have no cool place to go.',
-    transfer:'Local thresholds should reflect London housing, indoor temperatures and access to cooling. The study estimate cannot be scaled directly to London.',
-    ask:'What specific action should each partner take when a warning changes level?',
-    watch:'Review outreach completion, ambulance calls and excess admissions by neighbourhood after each alert.',
-    result:'An estimated 1,190 deaths averted annually',
-    idea:'Agree in advance which action each warning level releases.'
+    "title": "Flooding disrupts the IV fluid supply",
+    "place": "United States",
+    "date": "Oct 2024",
+    "kind": "Regulator incident report",
+    "forces": [
+      8,
+      2,
+      5
+    ],
+    "band": 0,
+    "observed": "After Hurricane Helene disrupted Baxter’s North Cove facility, the FDA listed three additional fluid products in shortage.",
+    "source": "US FDA · 11 October roundup",
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-roundup-october-11-2024",
+    "up": "A shared view of production sites could help trusts identify critical products that need an alternative supply route.",
+    "down": "Several apparently independent contracts may depend on the same plant, leaving multiple trusts exposed at once.",
+    "transfer": "Local exposure depends on the actual manufacturing sites behind NHS contracts. The US event supplies a test case.",
+    "ask": "Which essential products would run short across several partners if one production site went offline?",
+    "watch": "Ask procurement partners to map production sites for one critical product and test the time to switch."
   },
   {
-    title:'AI as a second reader in breast screening',place:'Sweden',date:'Jan 2026',kind:'Randomised screening trial',forces:[10,6,1],band:0,
-    observed:'In Sweden’s MASAI trial, screening sensitivity was 80.5% with AI support and 73.8% with standard double reading. Specificity was 98.5% in both groups. The interval cancer rate met the trial’s non-inferiority criterion.',
-    source:'Gommers et al. · The Lancet',url:'https://pubmed.ncbi.nlm.nih.gov/41620232/',
-    up:'A different division of reading work could allow specialists to spend more time on difficult cases.',
-    down:'Average performance can conceal differences between groups or changes after a software update.',
-    transfer:'Local readers would need to validate the workflow on their equipment and patient mix. Follow outcomes between screening rounds.',
-    ask:'Which local results would justify reallocating reading time, and which would trigger a pause?',
-    watch:'Review cancers detected between screens, recall rates and reader time by site and subgroup.',
-    result:'80.5% screening sensitivity with AI support',
-    idea:'Evaluate what happens between screens as well as what the system detects on the day.'
+    "title": "A network switch-off puts alarms at risk",
+    "place": "Australia",
+    "date": "Aug 2024",
+    "kind": "Government transition notice",
+    "forces": [
+      9,
+      2,
+      10
+    ],
+    "band": 0,
+    "observed": "Australia warned that retiring 3G could affect personal medical alarms as well as mobile phones. Two network operators delayed their switch-off.",
+    "source": "Australian Government · 3G switch-off notice",
+    "url": "https://www.infrastructure.gov.au/department/media/news/telstra-and-optus-delay-3g-switch",
+    "up": "A network migration can prompt providers to identify ageing devices and verify that people can still summon help.",
+    "down": "A resident may discover a compatibility problem only when they need their alarm. Responsibility may sit between the network, council and care provider.",
+    "transfer": "UK network timetables and equipment differ. The transferable practice is to test the entire alarm journey with its user.",
+    "ask": "Which partner can confirm that a resident’s call reaches a responder after the network changes?",
+    "watch": "Track untested alarms by provider and the number of households needing a supported replacement."
   },
   {
-    title:'Pharmacists meet patients in barbershops',place:'United States',date:'Apr 2018',kind:'Cluster randomised trial',forces:[0,6,1],band:1,
-    observed:'Across 52 Black-owned barbershops in Los Angeles, barbers connected Black men with pharmacists who could manage medication with their doctors. The intervention produced a 21.6 mmHg greater reduction in systolic blood pressure at six months than the active comparison.',
-    source:'Victor et al. · New England Journal of Medicine',url:'https://pubmed.ncbi.nlm.nih.gov/29527973/',
-    up:'People who rarely visit a GP could receive ongoing support in a setting they already trust.',
-    down:'A visible consultation could compromise privacy. Unpaid outreach could also place an unfair burden on hosts.',
-    transfer:'Patients and community partners should choose the setting. Pharmacists need clinical oversight, a private space and a way to update the GP record.',
-    ask:'Which trusted local venue could support a complete care pathway, including follow-up?',
-    watch:'Track repeat attendance, blood pressure change and how many referrals reach a clinician.',
-    result:'A 21.6 mmHg greater fall in systolic pressure',
-    idea:'Bring clinical follow-up into a trusted setting so a conversation can lead to treatment.'
+    "title": "Japan’s population ages as it shrinks",
+    "place": "Japan",
+    "date": "Nov 2026",
+    "kind": "2025 census results",
+    "forces": [
+      7,
+      0,
+      6
+    ],
+    "band": 2,
+    "source": "Statistics Bureau of Japan · Census bulletin",
+    "url": "https://www.stat.go.jp/english/info/news/20261130.html",
+    "observed": "Japan counted 36.1 million people aged 65 or over, 29.4% of its population. The total population fell 2.5% between 2020 and 2025.",
+    "up": "Local forecasts could guide investment in accessible homes and neighbourhood support before demand peaks.",
+    "down": "Fewer working-age residents could leave fewer people available for paid and unpaid care.",
+    "transfer": "Compare local projections for people living alone with the supply of home care. Japan’s age profile differs from London’s.",
+    "ask": "Which neighbourhoods will see demand for home care rise fastest relative to available staff?",
+    "watch": "Compare projected households aged 80+ with home-care vacancies and waiting times."
   },
   {
-    title:'Video changes emergency dispatch',place:'Denmark',date:'Jul 2025',kind:'Cluster randomised trial',forces:[9,10,2],band:1,
-    observed:'In a Danish trial covering 18,745 calls, offering live video reduced highest-urgency dispatches by five percentage points. Mean dispatch time rose from 3.2 to 3.7 minutes. Video connected on 45.6% of calls in the intervention group.',
-    source:'Gude et al. · JAMA Network Open',url:'https://pubmed.ncbi.nlm.nih.gov/40591356/',
-    up:'Seeing the scene could help dispatchers reserve scarce emergency crews for callers who need them most.',
-    down:'Connecting a camera can cost time. Connectivity, distress or disability may make video impractical.',
-    transfer:'Test the call types where more information can change the decision. Keep a rapid voice route and agree when to abandon a connection attempt.',
-    ask:'For which calls would better information justify an extra 30 seconds on average?',
-    watch:'Compare time to dispatch, unsuccessful connections and subsequent urgent admissions across caller groups.',
-    result:'Fewer highest-urgency dispatches, with a time cost',
-    idea:'Measure the extra time a richer assessment takes alongside the decisions it changes.'
+    "title": "Patient summaries cross borders",
+    "place": "European Union",
+    "date": "Mar 2025",
+    "kind": "Regulation and timetable",
+    "forces": [
+      3,
+      4,
+      10
+    ],
+    "band": 1,
+    "observed": "The EU’s Health Data Space regulation entered into force in March 2025. Its timetable places the first priority data exchanges, including patient summaries, in 2029.",
+    "source": "European Commission · EHDS timetable",
+    "url": "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en",
+    "up": "More portable summaries could reduce repeat history-taking when a patient moves between systems.",
+    "down": "An outdated entry could travel further, and patients may struggle to find someone able to correct it.",
+    "transfer": "The EU timetable is an overseas reference. A local test could follow one summary across an NHS and community-care boundary.",
+    "ask": "When two records disagree, can the patient see who can correct the entry before it shapes another decision?",
+    "watch": "Trace the time from a reported discrepancy to a correction visible to both teams."
   },
   {
-    title:'Family health teams reach whole neighbourhoods',place:'Brazil',date:'Jul 2014',kind:'Longitudinal population study',forces:[6,0,3],band:2,
-    observed:'Across 1,622 municipalities, sustained coverage by Brazil’s Family Health Program was associated with lower mortality from selected heart and cerebrovascular conditions. This was an area-level observational study.',
-    source:'Rasella et al. · The BMJ',url:'https://www.bmj.com/content/349/bmj.g4014',
-    up:'Long-term responsibility for a neighbourhood could help teams reach people who repeatedly miss preventive care.',
-    down:'A coverage target can be met on paper while households with complex needs receive little follow-up.',
-    transfer:'The programme combined home visits, education and consultations. Define what counts as sustained contact across local primary care and council teams.',
-    ask:'Would we fund continuity for a defined neighbourhood long enough to observe effects on avoidable admissions?',
-    watch:'Compare continuity, completed home visits and preventable admissions across neighbourhoods over several years.',
-    result:'Higher coverage linked to lower cardiovascular mortality',
-    idea:'Follow a defined population over time, including households that never enter a clinic.'
+    "title": "Chatbots struggle to guide care decisions",
+    "place": "United Kingdom",
+    "date": "Feb 2026",
+    "kind": "Randomised simulation study",
+    "forces": [
+      9,
+      10,
+      1,
+      6
+    ],
+    "band": 0,
+    "source": "Nature Medicine · Public use of medical AI",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41663592/",
+    "observed": "In ten simulated medical scenarios, researchers assigned 1,298 participants to use a chatbot or their usual sources. Chatbot users did no better at identifying the condition or choosing what to do next. The trial measured decisions in scenarios, not patient outcomes.",
+    "up": "Testing real conversations could reveal confusing instructions before a patient-facing tool launches.",
+    "down": "A persuasive answer could delay urgent care or lead to unnecessary visits.",
+    "transfer": "Include people with different literacy levels and languages in testing. Give users a clear route to human help.",
+    "ask": "Would our proposed tools pass a test of what patients actually do after reading the answer?",
+    "watch": "Track missed red flags and inappropriate escalation by language and reading level."
   },
   {
-    title:'HPV self-sampling at the doorstep',place:'Argentina',date:'Feb 2015',kind:'Cluster randomised trial',forces:[6,0,10],band:1,
-    observed:'In Jujuy, community workers offered HPV self-collection during home visits. Within six months, 86% of participating women in that group had an HPV test, compared with 20% in the group advised to attend a clinic.',
-    source:'Arrossi et al. · The Lancet Global Health',url:'https://pubmed.ncbi.nlm.nih.gov/25617202/',
-    up:'A choice of collection setting could reach people facing travel, work or appointment barriers.',
-    down:'Improved uptake may widen gaps further along the pathway if appointments for follow-up are hard to obtain.',
-    transfer:'The intervention included a personal offer from a community worker. Compare assisted and postal options, including the route from a positive result to care.',
-    ask:'Who takes responsibility for follow-up after a home test, especially for people without a stable address?',
-    watch:'Measure completed screening and follow-up after a positive result by postcode and route of offer.',
-    result:'86% tested within six months, compared with 20%',
-    idea:'Test the offer of personal support alongside the sampling kit.'
+    "title": "Vaccine manufacturing know-how travels",
+    "place": "South Africa",
+    "date": "Sep 2024",
+    "kind": "Technology transfer milestone",
+    "forces": [
+      4,
+      1,
+      10,
+      5
+    ],
+    "band": 1,
+    "observed": "WHO reports that the Cape Town mRNA technology transfer programme completed its first transfer to Biovac in September 2024.",
+    "source": "WHO · Technology transfer programme",
+    "url": "https://www.who.int/initiatives/mrna-technology-transfer-%28mrna-tt%29-programme",
+    "up": "More regional manufacturing capability could widen future sourcing options and research partnerships.",
+    "down": "A technology transfer alone may leave purchasing concentrated if qualification, demand or contracts favour incumbents.",
+    "transfer": "The observed milestone concerns know-how. NHS procurement options depend on subsequent approvals, capacity and purchasing arrangements.",
+    "ask": "What evidence would make a new production partner a credible option for pooled procurement?",
+    "watch": "Monitor qualification and procurement milestones alongside announcements of new capacity."
+  },
+  {
+    "title": "Blood deliveries by drone",
+    "place": "Rwanda",
+    "date": "Apr 2022",
+    "kind": "Time series study",
+    "forces": [
+      2,
+      10,
+      5
+    ],
+    "band": 1,
+    "observed": "A study of 20 Rwandan health facilities linked drone deliveries to a 67% reduction in expired blood units after 12 months. Researchers compared delivery times with estimated road journeys.",
+    "source": "Nisingizwe et al. · The Lancet Global Health",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35303465/",
+    "up": "Quicker resupply could let remote sites hold less stock while keeping rare blood products within reach.",
+    "down": "Weather restrictions or reliance on one operator could leave isolated sites without a reliable fallback.",
+    "transfer": "Test the route with the slowest existing service. Model local flight rules, adverse weather and the cost of keeping a road option.",
+    "ask": "Where would cutting resupply time change what a hospital can safely keep on site?",
+    "watch": "Track urgent delivery times, cancelled flights, expired units and cost per completed delivery.",
+    "result": "67% fewer expired blood units at 12 months",
+    "idea": "Design replenishment around how long a patient can wait and how quickly stock expires."
+  },
+  {
+    "title": "More staff can deliver perinatal therapy",
+    "place": "Canada and US",
+    "date": "Apr 2025",
+    "kind": "Randomised non-inferiority trial",
+    "forces": [
+      1,
+      6,
+      7,
+      10
+    ],
+    "band": 1,
+    "source": "Nature Medicine · SUMMIT trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40033113/",
+    "observed": "Across three North American networks, 1,230 participants joined a perinatal depression trial. At three months, trained non-specialists met the trial’s non-inferiority threshold against specialists for depressive symptoms. Video sessions also met the threshold against in-person care.",
+    "up": "A wider supervised team could shorten waits during pregnancy and after birth.",
+    "down": "Without protected supervision, complex cases could be missed and specialist workload could grow.",
+    "transfer": "Agree competency checks, protected supervision time and urgent referral routes before expanding roles.",
+    "ask": "Which parts of perinatal care could a supervised team deliver without compromising access to specialists?",
+    "watch": "Compare waiting times, symptom scores, urgent referrals and supervision hours by delivery route.",
+    "result": "Trial criteria met for remote and non-specialist care",
+    "idea": "Test who delivers therapy separately from how people attend."
+  },
+  {
+    "title": "Infant RSV admissions fall in Western Australia",
+    "place": "Australia",
+    "date": "Dec 2026",
+    "kind": "Regional before-and-after study",
+    "forces": [
+      6,
+      7,
+      5
+    ],
+    "band": 0,
+    "source": "Journal of Paediatrics and Child Health · RSV admissions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43152566/",
+    "observed": "In the South West region of Western Australia, RSV admissions among children eligible for the preventive antibody nirsevimab fell from 45 in 2023 to 15 in 2024. The comparison covers two seasons and cannot isolate the effect of the programme.",
+    "up": "Targeted prevention could ease winter pressure on paediatric beds.",
+    "down": "A small regional study could overstate the number of beds a local programme would release.",
+    "transfer": "Model local eligibility, existing maternal vaccination and seasonal demand before estimating additional benefit.",
+    "ask": "How much winter capacity could better protection of high-risk babies realistically release?",
+    "watch": "Track admissions and bed days by age, eligibility and deprivation across several winters.",
+    "result": "45 to 15 RSV admissions in eligible children",
+    "idea": "Follow bed days and transfers alongside the number of children protected."
+  },
+  {
+    "title": "AI changes how mammograms are read",
+    "place": "Sweden",
+    "date": "Jan 2026",
+    "kind": "Randomised screening trial",
+    "forces": [
+      10,
+      6,
+      1
+    ],
+    "band": 0,
+    "observed": "In Sweden’s MASAI trial, screening sensitivity was 80.5% with AI support and 73.8% with standard double reading. Specificity was 98.5% in both groups. The interval cancer rate met the trial’s non-inferiority criterion.",
+    "source": "Gommers et al. · The Lancet",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41620232/",
+    "up": "A different division of reading work could allow specialists to spend more time on difficult cases.",
+    "down": "Average performance can conceal differences between groups or changes after a software update.",
+    "transfer": "Local readers would need to validate the workflow on their equipment and patient mix. Follow outcomes between screening rounds.",
+    "ask": "Which local results would justify reallocating reading time, and which would trigger a pause?",
+    "watch": "Review cancers detected between screens, recall rates and reader time by site and subgroup.",
+    "result": "80.5% screening sensitivity with AI support",
+    "idea": "Evaluate what happens between screens as well as what the system detects on the day."
+  },
+  {
+    "title": "Blood pressure care lowers dementia risk",
+    "place": "China",
+    "date": "Jun 2025",
+    "kind": "Cluster randomised trial",
+    "forces": [
+      6,
+      7,
+      1
+    ],
+    "band": 2,
+    "source": "Nature Medicine · Rural China hypertension trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40258956/",
+    "observed": "In 326 villages, 33,995 adults with uncontrolled hypertension took part in a trial of intensive blood pressure management led by community providers under medical supervision. Over four years, dementia risk was 15% lower relative to usual care (risk ratio 0.85, 95% CI 0.76–0.95).",
+    "up": "Prevention teams could consider longer-term cognitive benefits when assessing investment in blood pressure care.",
+    "down": "Applying one intensive target across different patients could increase burden and safety risks.",
+    "transfer": "Review local clinical guidance, patient mix and capacity for follow-up before adapting the model.",
+    "ask": "Would including cognitive outcomes change which prevention services we fund?",
+    "watch": "Follow sustained blood pressure control, treatment burden, safety events and longer-term cognitive outcomes.",
+    "result": "15% lower relative dementia risk over four years",
+    "idea": "Give community teams a structured protocol and access to clinical supervision."
+  },
+  {
+    "title": "Video changes emergency dispatch",
+    "place": "Denmark",
+    "date": "Jul 2025",
+    "kind": "Cluster randomised trial",
+    "forces": [
+      9,
+      10,
+      2
+    ],
+    "band": 1,
+    "observed": "In a Danish trial covering 18,745 calls, offering live video reduced highest-urgency dispatches by five percentage points. Mean dispatch time rose from 3.2 to 3.7 minutes. Video connected on 45.6% of calls in the intervention group.",
+    "source": "Gude et al. · JAMA Network Open",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40591356/",
+    "up": "Seeing the scene could help dispatchers reserve scarce emergency crews for callers who need them most.",
+    "down": "Connecting a camera can cost time. Connectivity, distress or disability may make video impractical.",
+    "transfer": "Test the call types where more information can change the decision. Keep a rapid voice route and agree when to abandon a connection attempt.",
+    "ask": "For which calls would better information justify an extra 30 seconds on average?",
+    "watch": "Compare time to dispatch, unsuccessful connections and subsequent urgent admissions across caller groups.",
+    "result": "Fewer highest-urgency dispatches, with a time cost",
+    "idea": "Measure the extra time a richer assessment takes alongside the decisions it changes."
+  },
+  {
+    "title": "Home visits connect patients to remote clinicians",
+    "place": "Kenya and Uganda",
+    "date": "Jun 2025",
+    "kind": "Pilot randomised trial",
+    "forces": [
+      6,
+      0,
+      10,
+      1
+    ],
+    "band": 1,
+    "source": "PLOS Medicine · Home hypertension care",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40472026/",
+    "observed": "In a 200-person rural pilot, community health workers helped patients consult clinicians remotely at home. At 24 weeks, 77% in the home group had controlled blood pressure compared with 51% in clinic care.",
+    "up": "People who struggle to travel could receive regular reviews without navigating video software alone.",
+    "down": "Staff travel and medicine delivery may cost more than the appointments they replace.",
+    "transfer": "Test assisted visits with people missing routine reviews. Include reliable prescribing, supply and escalation in the service.",
+    "ask": "For whom is a supported home call worth the extra staff journey?",
+    "watch": "Monitor control at six months, missed visits, staff travel time and cost per patient reached.",
+    "result": "77% versus 51% achieved control at 24 weeks",
+    "idea": "Pair a local worker with a remote clinician for people excluded by digital-only care."
+  },
+  {
+    "title": "Mailed HPV kits raise screening uptake",
+    "place": "United States",
+    "date": "Sep 2025",
+    "kind": "Pragmatic randomised trial",
+    "forces": [
+      6,
+      0,
+      10
+    ],
+    "band": 1,
+    "source": "JAMA Internal Medicine · PRESTIS trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40478588/",
+    "observed": "Among 2,474 people overdue for cervical screening in Houston, 17.4% participated within six months after a phone reminder alone. Participation reached 41.1% with a mailed self-sampling kit and 46.6% with a kit plus help navigating care.",
+    "up": "An alternative to clinic attendance could reach people who miss routine invitations.",
+    "down": "People without a safe postal address may be missed. A returned kit does not guarantee follow-up.",
+    "transfer": "Offer collection outside the home and assign responsibility for follow-up after a positive result.",
+    "ask": "Which groups would benefit from a kit alone, and who would need personal support?",
+    "watch": "Report completed screening and follow-up after positive results by postcode and invitation route.",
+    "result": "41.1% screened with a kit versus 17.4% with a call alone",
+    "idea": "Compare a mailed kit with a kit plus personal support, including the cost of follow-up."
+  },
+  {
+    "title": "Pharmacy First reaches millions of consultations",
+    "place": "England",
+    "date": "Aug 2026",
+    "kind": "National clinical audit guidance",
+    "forces": [
+      6,
+      3,
+      5,
+      1
+    ],
+    "band": 0,
+    "source": "NHS England · Pharmacy First audit",
+    "url": "https://www.england.nhs.uk/long-read/pharmacy-quality-scheme-2026-27-clinical-services-audit-pharmacy-first-clinical-pathways-consultations/",
+    "observed": "Community pharmacies delivered over 2.75 million Pharmacy First clinical pathway consultations in England between April 2025 and January 2026. These are contacts, not a count of GP appointments avoided.",
+    "up": "Pharmacies could absorb some same-day demand close to home.",
+    "down": "A consultation followed by another GP visit could duplicate work and leave the patient repeating their story.",
+    "transfer": "Link pharmacy records to subsequent GP and urgent care contacts with appropriate safeguards.",
+    "ask": "Which conditions can pharmacies resolve safely on the first visit?",
+    "watch": "Measure seven-day repeat contacts, referrals, prescribing quality and access by neighbourhood."
+  },
+  {
+    "title": "Neighbourhood centres get a first round of upgrades",
+    "place": "England",
+    "date": "Mar 2026",
+    "kind": "Capital programme announcement",
+    "forces": [
+      2,
+      3,
+      0,
+      6
+    ],
+    "band": 1,
+    "source": "NHS England · North East and Yorkshire",
+    "url": "https://www.england.nhs.uk/north-east-yorkshire/2026/03/26/first-wave-of-neighbourhood-health-centres-in-north-east-and-yorkshire/",
+    "observed": "Four sites in North East and Yorkshire were selected for upgrades in the first wave of neighbourhood health centres. The announcement identifies buildings and plans. It does not establish an effect on hospital demand.",
+    "up": "Co-locating services could help people complete several steps of care in one trip.",
+    "down": "Without shared staffing and referral arrangements, teams could share a building while patients still face separate queues.",
+    "transfer": "Agree shared responsibility for a defined local population and baseline current journeys before moving services.",
+    "ask": "Which handover should disappear when services share a site?",
+    "watch": "Count separate trips per episode, time to first appointment and referrals returned to the sender."
+  },
+  {
+    "title": "Four London trusts roll out AI note-taking",
+    "place": "England",
+    "date": "Jul 2026",
+    "kind": "NHS rollout announcement",
+    "forces": [
+      10,
+      1,
+      3
+    ],
+    "band": 0,
+    "source": "NHS England · AI rollout",
+    "url": "https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/",
+    "observed": "NHS England announced the expansion of ambient voice tools across four south-west London trusts. The software drafts notes from consultations. National capacity estimates remain projections.",
+    "up": "Less typing could leave clinicians more time for conversation and follow-up.",
+    "down": "Errors could enter the record if checking is rushed. Patients may withhold sensitive details when recorded.",
+    "transfer": "Test accuracy across accents, languages and specialties. Provide an alternative and keep clinicians responsible for sign-off.",
+    "ask": "How much time is left after staff check and correct each draft?",
+    "watch": "Audit corrections, omitted safeguarding details, opt-outs and net minutes saved per consultation."
+  },
+  {
+    "title": "Online requests become routine in general practice",
+    "place": "England",
+    "date": "Dec 2025",
+    "kind": "Government access report",
+    "forces": [
+      2,
+      0,
+      10,
+      3
+    ],
+    "band": 1,
+    "source": "DHSC · Online access in general practice",
+    "url": "https://www.gov.uk/government/news/almost-every-gp-now-offers-online-access-for-patients",
+    "observed": "The government reported that 98.7% of English GP practices offered online requests during core hours. Availability says little about response times or who can complete a request.",
+    "up": "Asynchronous requests could reduce the morning scramble for a telephone appointment.",
+    "down": "Patients with language or connectivity barriers may wait longer if telephone capacity falls.",
+    "transfer": "Compare the full journey across telephone, walk-in and online routes, including requests that stop midway.",
+    "ask": "Do patients with similar needs receive similar response times through each route?",
+    "watch": "Compare abandoned requests, duplicate contacts and time to resolution by route and deprivation."
+  },
+  {
+    "title": "Measles declines mask local outbreak risk",
+    "place": "Europe and Central Asia",
+    "date": "Feb 2026",
+    "kind": "Preliminary surveillance report",
+    "forces": [
+      6,
+      9,
+      0,
+      4
+    ],
+    "band": 0,
+    "source": "WHO and UNICEF · Regional measles surveillance",
+    "url": "https://www.who.int/europe/news/item/11-02-2026-measles-cases-dropped-in-europe-and-central-asia-in-2025-compared-to-the-previous-year--but-the-risk-of-outbreaks-remains---unicef-and-who",
+    "observed": "Preliminary reports counted 33,998 measles cases in the WHO European Region in 2025, down from 127,412 in 2024. WHO and UNICEF warned that gaps in local vaccination coverage could sustain outbreaks.",
+    "up": "Local catch-up work could protect communities missed by broad campaigns.",
+    "down": "A falling regional total could hide schools or neighbourhoods with low two-dose coverage.",
+    "transfer": "Combine local vaccination records with outreach through schools and trusted community groups. Validate gaps before targeting.",
+    "ask": "Which small areas fall below 95% two-dose coverage even when the borough average looks reassuring?",
+    "watch": "Track two-dose coverage, missing records, catch-up completion and outbreaks by small area."
+  },
+  {
+    "title": "Lung screening prompts a robotic biopsy pilot",
+    "place": "England",
+    "date": "Jan 2026",
+    "kind": "NHS pilot announcement",
+    "forces": [
+      10,
+      6,
+      2,
+      5
+    ],
+    "band": 1,
+    "source": "NHS England · Lung cancer diagnostic pilot",
+    "url": "https://www.england.nhs.uk/2026/01/nhs-launches-trailblazing-ai-and-robot-pilot-to-spot-lung-cancer-sooner/",
+    "observed": "NHS England launched a pilot combining AI and robotic bronchoscopy to investigate small lung nodules as screening expands. The announcement does not establish better survival or cost-effectiveness.",
+    "up": "More precise sampling could reduce repeat procedures and shorten diagnostic waits.",
+    "down": "High equipment costs and scarce operators could concentrate access at a few sites.",
+    "transfer": "Compare with current biopsy pathways and include patients who travel or wait for a specialist slot.",
+    "ask": "Would investment in a robotic service shorten the whole pathway more than extra diagnostic staff?",
+    "watch": "Compare diagnostic yield, complications, repeat procedures and time to treatment with existing care."
+  },
+  {
+    "title": "A pathology cyberattack delays over 11,000 appointments",
+    "place": "England",
+    "date": "Nov 2025",
+    "kind": "NHS incident update",
+    "forces": [
+      2,
+      10,
+      3
+    ],
+    "band": 0,
+    "source": "NHS England · Synnovis incident update",
+    "url": "https://www.england.nhs.uk/synnovis-cyber-incident/",
+    "observed": "A November 2025 NHS update reported that the June 2024 attack on Synnovis delayed over 11,000 outpatient and elective procedure appointments in south-east London. The disruption extended beyond the laboratory.",
+    "up": "Joint continuity exercises could protect time-critical pathways during an outage.",
+    "down": "Several trusts relying on the same supplier could lose capacity at once, overwhelming alternatives.",
+    "transfer": "Map shared diagnostic dependencies and agree which tests receive priority at alternative sites.",
+    "ask": "Which clinical service would stop first if our largest laboratory supplier went offline tomorrow?",
+    "watch": "Measure tested fallback capacity, time to reroute urgent samples and days needed to clear a backlog."
+  },
+  {
+    "title": "Aid cuts disrupt disease surveillance",
+    "place": "Global",
+    "date": "Apr 2025",
+    "kind": "WHO country office survey",
+    "forces": [
+      4,
+      5,
+      6,
+      3
+    ],
+    "band": 1,
+    "source": "WHO · Health funding disruptions",
+    "url": "https://www.who.int/philippines/news/detail-global/10-04-2025-countries-are-already-experiencing-significant-health-system-disruptions---who",
+    "observed": "In a rapid assessment covering 108 WHO country offices, public health surveillance was among the functions most frequently reported as disrupted by cuts to external aid. These reports describe disruption rather than measured changes in disease incidence.",
+    "up": "Partner networks could protect shared surveillance by agreeing which reporting functions need continuity funding.",
+    "down": "Gaps in detection abroad could delay warnings and leave health services less time to prepare.",
+    "transfer": "Identify surveillance feeds informing local preparedness and check whether they depend on the same funding stream.",
+    "ask": "Which external warning systems do we rely on without knowing how they are funded?",
+    "watch": "Track reporting delays, missing surveillance updates and alternative sources for priority threats."
   }
 ];
-signals.push(...evidence);
 const geography = [
-  // Coordinates are representative for national and regional cases.
-  ['Heat warnings','Europe','Regional guidance · Europe',15,49,'Risk',2,.095, .29],
-  ['Hospital at home','Singapore','Singapore',103.82,1.35,'Mixed',0,.128,.27],
-  ['IV fluid shortages','North Carolina','North Cove, United States',-82,35.82,'Risk',3,.105,.3],
-  ['Alarm outages','Australia','Australia · national transition',134,-25,'Risk',3,.268,.32],
-  ['Ageing at home','Japan','Japan · national programme',138,36,'Opportunity',0,.83,.91],
-  ['Portable records','EU','European Union · regional policy',6.1,50.2,'Mixed',1,.535,.635],
-  ['Media literacy','Finland','Finland · national programme',26.5,64.5,'Opportunity',1,.827,.88],
-  ['Vaccine production','Cape Town','Cape Town, South Africa',18.42,-33.92,'Mixed',3,.59,.645],
-  ['Blood by drone','Rwanda','Rwanda · 20 facilities',29.88,-1.94,'Opportunity',3,.402,.61],
-  ['Friendship Bench','Harare','Harare, Zimbabwe',31.05,-17.83,'Opportunity',0,.329,.51],
-  ['Heat action plan','Ahmedabad','Ahmedabad, India',72.57,23.02,'Opportunity',2,.282,.325],
-  ['AI screening','Sweden','South-west Sweden · four sites',13.1,55.65,'Opportunity',1,.12,.27],
-  ['Barbershop care','Los Angeles','Los Angeles, United States',-118.24,34.05,'Opportunity',2,.432,.58],
-  ['Video dispatch','Denmark','Central Denmark Region',9.55,56.2,'Mixed',1,.32,.57],
-  ['Family health teams','Brazil','Brazil · 1,622 municipalities',-51.9,-14.24,'Opportunity',0,.567,.765],
-  ['HPV self-sampling','Jujuy','Jujuy Province, Argentina',-65.3,-23.4,'Opportunity',2,.603,.641]
+  ["Heat warnings","Europe","Regional guidance · Europe",15,49,"Risk",2,0.052,0.2],
+  ["Hospital at home","Singapore","Singapore",103.82,1.35,"Mixed",0,0.08,0.26],
+  ["IV fluid shortages","North Carolina","North Cove, United States",-82,35.82,"Risk",3,0.052,0.2],
+  ["Alarm outages","Australia","Australia · national transition",134,-25,"Risk",3,0.252,0.308],
+  ["Ageing in Japan","Japan","Japan · national census",138,36,"Mixed",0,0.824,0.93],
+  ["Portable records","EU","European Union · regional policy",6.1,50.2,"Mixed",1,0.605,0.66],
+  ["Chatbot advice","Oxford","UK · Oxford-led research",-1.25,51.75,"Risk",1,0.252,0.308],
+  ["Vaccine production","Cape Town","Cape Town, South Africa",18.42,-33.92,"Mixed",3,0.605,0.66],
+  ["Blood by drone","Rwanda","Rwanda · 20 facilities",29.88,-1.94,"Opportunity",3,0.37,0.49],
+  ["Perinatal therapy","US & Canada","US and Canada · three care networks",-79.4,43.65,"Opportunity",0,0.45,0.61],
+  ["Infant RSV","SW Australia","South West region, Western Australia",115.7,-33.55,"Opportunity",2,0.252,0.308],
+  ["AI screening","Sweden","South-west Sweden · four sites",13.1,55.65,"Opportunity",1,0.144,0.318],
+  ["Dementia risk","Rural China","Rural China · 326 villages",113.7,36,"Opportunity",2,0.81,0.94],
+  ["Video dispatch","Denmark","Central Denmark Region",9.55,56.2,"Mixed",1,0.37,0.49],
+  ["Assisted telehealth","Kenya & Uganda","Rural Kenya and Uganda · multi-site pilot",34.05,0.45,"Opportunity",0,0.592,0.66],
+  ["HPV by post","Houston","Houston, Texas, United States",-95.37,29.76,"Opportunity",2,0.54,0.65],
+  ["Pharmacy First","England","England · community pharmacies",-0.12,51.5,"Mixed",0,0.235,0.32],
+  ["Local care hubs","Yorkshire","North East and Yorkshire, England",-1.55,53.8,"Mixed",0,0.348,0.47],
+  ["AI note-taking","London","South-west London · four NHS trusts",-0.2,51.42,"Mixed",1,0.052,0.2],
+  ["Online GP access","England","England · general practice",-0.12,51.5,"Mixed",1,0.485,0.625],
+  ["Measles gaps","Europe","WHO European Region · 53 countries",21,51,"Risk",2,0.144,0.318],
+  ["Robotic biopsy","England","England · NHS lung cancer pilot",-0.12,51.5,"Mixed",2,0.37,0.49],
+  ["Lab disruption","London","South-east London, England",-0.08,51.46,"Risk",3,0.144,0.318],
+  ["Aid cuts","Global","Global · 108 WHO country offices",6.14,46.2,"Risk",3,0.485,0.625]
 ];
 const topics=['Community care','Digital services','Prevention','System resilience'];
 const horizons=['0–2 years','2–5 years','5+ years'];
 const colours={Opportunity:'var(--tone-opportunity)',Risk:'var(--tone-risk)',Mixed:'var(--tone-mixed)'};
-const order=[11,2,1,8,0,13,9,3,5,7,10,4,12,6,14,15];
+const order=[10,18,22,11,16,6,15,23,17,20,9,21,12,14,4,19,0,1,13,5,8,2,7,3];
+const shortLabels=["Heat alerts","Home care","IV fluids","Alarms","Ageing","Records","Chatbots","Vaccines","Drones","Therapy","RSV","AI scans","Dementia","Video calls","Home calls","HPV kits","Pharmacy","Care hubs","AI notes","Online GP","Measles","Biopsy","Lab outage","Aid cuts"];
 signals.forEach((s,i)=>{
   const [label,pin,location,lon,lat,outlook,topic,offset,radius]=geography[i];
   Object.assign(s,{i,label,pin,location,lon,lat,outlook,topic,offset,radius});
 });
-signals[0].title='Heat warnings test NHS readiness';
-signals[1].title='Hospital care moves into the home';
-signals[2].title='Flooding disrupts the IV fluid supply';
-signals[3].title='A network switch-off puts alarms at risk';
-signals[7].title='Vaccine manufacturing know-how travels';
-
-const shortLabels=['Heat alerts','Home care','IV fluids','Alarms','Ageing','Records','Literacy','Vaccines','Drones','Talk therapy','Heat plan','AI scans','Barbers','Video calls','GP teams','HPV kits'];
 signals.forEach((s,i)=>{s.short=shortLabels[i]});
-signals[11].title='AI changes how mammograms are read';
 
   const radians = Math.PI / 180;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -1288,17 +1761,18 @@ function drawRadar(){
   </defs>
   <g transform="translate(${cx} ${cy})">
   ${rings.map((m,i)=>`<circle r="${m*r}" stroke="${i===0?'var(--r-ring)':'var(--r-ring-inner)'}" fill="url(#wash)" style="fill-opacity:var(--r-wash)" stroke-width="1"/>`).join('')}
-  ${[1/6,.5,5/6].map(m=>`<circle r="${m*r}" stroke="var(--r-dots)" opacity=".44" stroke-dasharray="1 5" fill="none"/>`).join('')}
+  ${[1/6,.5,5/6].map(m=>`<circle class="rangeDots" r="${m*r}" stroke="var(--r-dots)" opacity=".44" stroke-dasharray="1 5" fill="none"/>`).join('')}
   <path d="M${-r*1.06} 0H${r*1.06}M0 ${-r*1.05}V${r*1.05}" stroke="var(--r-axis)" stroke-dasharray="3 5" fill="none"/>
   ${Array.from({length:144},(_,i)=>`<path transform="rotate(${i*2.5})" d="M0 ${-r-4}v${i%6===0?-7:-3}" stroke="${i%6===0?'var(--r-tick)':'var(--r-tick-minor)'}" stroke-width="1"/>`).join('')}
   ${horizons.map((label,i)=>`<text y="${-(i+.57)*r/3+3.5}" text-anchor="middle" class="radiusLabel">${compact?label.replace(' years','y'):label}</text>`).join('')}
+  <circle class="coreGlow" r="${compact?16:26}"/>
   <circle r="${compact?12:19}" fill="var(--r-core)" stroke="var(--r-core-line)"/>
   <text y="3.5" text-anchor="middle" fill="var(--r-core-text)" font-size="${compact?8:11}" font-weight="700">NHS</text></g>`;
   for(let t=0;t<4;t++){
     const side=t%2?1:-1,vertical=t<2?-1:1;
     const edge=compact?10:clamp(w*.038,18,42);
     const titleX=side<0?edge:w-edge;
-    const titleY=cy+vertical*(compact?r*1.1:Math.min(h*.44,r*1.04))+4;
+    const titleY=cy+vertical*(h*.464)+4;
     const anchor=side<0?'start':'end';
     markup+=`<text class="sector" x="${titleX}" y="${titleY}" text-anchor="${anchor}" font-size="${compact?9:guide-1}">${topics[t].toUpperCase()}</text>`;
     const group=signals.filter(s=>s.topic===t).sort((a,b)=>a.offset-b.offset);
@@ -1306,9 +1780,9 @@ function drawRadar(){
       if(!filtered.includes(s))return;
       const y=cy+vertical*r*s.offset;
       const x=cx+side*r*Math.sqrt(s.radius**2-s.offset**2);
-      const labelY=cy+vertical*r*[.135,.36,.58,.825][k];
+      const labelY=cy+vertical*(k+.68)*Math.min(h/13,Math.max(r*.15,compact?24:32));
       const tone=colours[s.outlook];
-      const label=compact?s.short:s.label;
+      const label=compact||w<700?s.short:s.label;
       const measure=measureText(label,font);
       const gap=compact?5:8,tintHeight=font+(compact?8:12);
       const end=side<0?edge+measure+gap:w-edge-measure-gap;
@@ -1339,6 +1813,7 @@ function measureText(text,size){
 
   const $=id=>document.getElementById(id);
 const icons={
+  list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.2"/>',
   moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
   library:'<path d="M4 4h4v16H4ZM8 4h4v16H8ZM13.5 5l4-1 4 15-4 1Z"/>',
   questions:'<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3H3V6a2 2 0 0 1 2-2Z"/><path d="M10 9a2 2 0 1 1 3 1.7q-1 .5-1 1.3M12 15h.01"/>',
@@ -1406,7 +1881,7 @@ const source=s=>`<a class="source" target="_blank" rel="noreferrer" href="${s.ur
 const asOptions=labels=>labels.map((label,i)=>`<option value="${i}">${label}</option>`).join('');
 $('force').innerHTML='<option value="">All 11 forces</option>'+asOptions(forces);
 $('time').innerHTML='<option value="">All horizons</option>'+asOptions(horizons);
-const sortOptions=['Featured','Near term first','By location','By outlook'];
+const sortOptions=['Featured','Newest first','Near term first','By location','By outlook'];
 // Each question lists its parts. covered:false means this scan found no source for that part.
 // checked:true means the source page was opened and the claim confirmed. false means only a search extract was seen.
 const ev=(claim,source,date,url,checked=true)=>({claim,source,date,url,checked});
@@ -1419,7 +1894,7 @@ const starterQuestions=[
     ev('ICBs must cut running costs by 43%. Planned reductions equal about a third of their workforce, and the auditor says it is not clear they have kept the skills needed to commission well.','National Audit Office','Nov 2026','https://www.nao.org.uk/press-releases/dhsc-and-nhse-must-protect-icb-capacity-and-capability-to-deliver-long-term-improvements-in-population-health/'),
     ev('The government plans to merge NHS England into the Department of Health and Social Care by March 2027.','National Audit Office · report page','Nov 2026','https://www.nao.org.uk/reports/restructuring-of-integrated-care-boards/')],
    parts:[['Who holds authority',true],['Who holds budgets',true],['Who commissions innovations specifically',false]],
-   gap:'No source sets out a dedicated innovation budget or decision route after the reforms. The current parliamentary stage of the Health Bill was not confirmed.',links:[],watch:[]},
+   gap:'No source sets out a dedicated innovation budget or decision route after the reforms. The current parliamentary stage of the Health Bill was not confirmed.',links:[[17,"New neighbourhood centres need an agreed route for commissioning shared services."],[16,"Pharmacy First shows how a national service can redistribute clinical work."]],watch:[]},
   {id:'geopolitics',theme:'Geopolitics & trade',symbol:'globe',
    title:'How are geopolitical tensions, trade shifts, or defence priorities affecting health budgets, supply chains, or data sovereignty?',
    thesis:'Trade policy is already affecting the medicines budget: the UK–US deal secured tariff-free exports alongside a higher NICE threshold for new medicines. Data sovereignty is a live concern because of the US supplier behind the NHS Federated Data Platform. Evidence on supply chains is indirect, and none was found on defence spending.',
@@ -1429,7 +1904,7 @@ const starterQuestions=[
     ev('The US firm Palantir supplies the NHS Federated Data Platform. Press reports say its staff had “unlimited” access to patient data. NHS England says Palantir acts only under NHS instruction and does not control the data.','Al Jazeera','May 2026','https://www.aljazeera.com/news/2026/5/12/palantir')],
    parts:[['Health budgets',true],['Supply chains',true],['Data sovereignty',true],['Defence priorities',false]],
    gap:'No source was found linking defence spending to health budgets. The supply-chain cases show how fragile supply can be, but their causes are weather and manufacturing capacity, not conflict or tariffs.',
-   links:[[7,'Regional vaccine manufacturing could widen sourcing options.'],[2,'One damaged US plant caused national shortages. The cause was a hurricane, but the dependency is the same.']],watch:[]},
+   links:[[23,"Funding cuts can weaken surveillance that health systems share across borders."],[7,"Regional vaccine manufacturing could widen sourcing options."],[2,"A single damaged plant disrupted US supplies. Trade restrictions could expose similar dependencies."]],watch:[]},
   {id:'payment',theme:'Payment & funding',symbol:'supply',
    title:'Which payment, tariff, or budgeting reforms enable multi-year funding for prevention and out-of-hospital innovations?',
    thesis:'None found so far gives firm multi-year funding. NHS organisations are asked to plan for three years, but the 2026/27 payment scheme was proposed for one year only. New payment approaches to support the 10 Year Health Plan are to be developed and tested during the year.',
@@ -1438,7 +1913,7 @@ const starterQuestions=[
     ev('During 2026/27, NHS England will develop and test payment approaches that support the 10 Year Health Plan. Local areas can trial their own payment models.','NHS England · Payment Scheme consultation','Nov 2025','https://www.england.nhs.uk/long-read/2026-27-nhsps-consultation-proposals/',false)],
    parts:[['Payment and tariff rules',true],['Out-of-hospital care',true],['Confirmed multi-year funding',false],['Prevention funding',false]],
    gap:'No confirmed multi-year payment for prevention was found. Check the final 2026/27 scheme, because the points above come from the consultation.',
-   links:[[1,'Singapore funds inpatient care at home as hospital capacity. The financing model differs from the NHS.'],[14,'Brazil sustained neighbourhood teams over many years, and outcomes were measured over the long term.']],watch:[]},
+   links:[[1,"Singapore counts inpatient care at home as hospital capacity."],[14,"An assisted home consultation requires funding for both the clinician and the visiting worker."],[16,"Consultation counts alone cannot establish savings elsewhere."]],watch:[]},
   {id:'investment',theme:'Investment & launchpads',symbol:'arrow',
    title:'Where are health-tech investors shifting capital, and what makes health systems attractive commercial launchpads?',
    thesis:'Capital is concentrating in fewer, larger deals, with AI drug discovery and obesity care among the main beneficiaries. For the UK, an industry event in 2026 named access to the NHS market, not money, as the biggest barrier. The investment figures are US and global; no reliable UK health-tech figure was found.',
@@ -1447,7 +1922,7 @@ const starterQuestions=[
     ev('Global digital health funding fell 24% in the second quarter of 2026 to $5.7 billion. Deal numbers were the lowest in over a decade, with money moving to large AI drug discovery rounds.','CB Insights','Q2 2026','https://cbinsights.com/research/report/digital-health-trends-q2-2026'),
     ev('“Market access, not money, is the biggest barrier.” Complex procurement frameworks still shut out younger firms.','techUK · Health and Care Summit','2026','https://www.techuk.org/insights/event-round-up/techuk-health-and-care-summit-2026-from-analogue-to-digital-and-what-comes-next')],
    parts:[['Global and US investment',true],['What attracts or deters companies',true],['UK health-tech investment',false]],
-   gap:'No consistent 2026 figure for UK health-tech investment was found. The launchpad evidence is industry opinion, not a comparison of health systems.',links:[],watch:[]},
+   gap:'No consistent 2026 figure for UK health-tech investment was found. The launchpad evidence is industry opinion, not a comparison of health systems.',links:[[21,"The lung pilot will test whether investment in specialist equipment changes the diagnostic pathway."],[18,"A multi-trust rollout creates an opportunity to compare costs and staff time across sites."]],watch:[]},
   {id:'living-costs',theme:'Living costs & self-pay',symbol:'people',
    title:'How are living-cost pressures, wealth gaps, or self-pay trends shifting equity and demand for prevention?',
    thesis:'Two things are happening together: more people are paying for private treatment, and many say living costs make it harder to look after their health. This points to a widening gap in access, but no source measured the effect on demand for prevention.',
@@ -1457,7 +1932,7 @@ const starterQuestions=[
     ev('Healthwatch reports a growing two-tier system, with low public confidence in timely NHS access.','Healthwatch England','Mar 2026','https://www.healthwatch.co.uk/news/2026-03-16/two-tier-healthcare-increases-confidence-timely-access-remains-low',false)],
    parts:[['Living-cost pressures',true],['Self-pay trends',true],['Equity of access',true],['Demand for prevention',false]],
    gap:'No source measured how living costs or self-pay change the use of screening, vaccination or other prevention.',
-   links:[[12,'Bringing blood pressure care to barbershops reached men who may not visit a clinic.'],[15,'Home testing removed travel and appointment barriers.']],watch:[]},
+   links:[[15,"Mailed kits raised participation among people overdue for screening."],[14,"Supported home care could reduce patient travel costs."],[19,"Reliable internet access may influence who can use online requests."]],watch:[]},
   {id:'clinical-demand',theme:'Clinical & lifestyle demand',symbol:'access',
    title:'What clinical or lifestyle shifts are reshaping demand in cancer, diabetes, cardio-metabolic, renal, or children’s mental health?',
    thesis:'The clearest shifts are in younger people. Type 2 diabetes is rising fast among younger adults, especially women, and is linked to more severe obesity. Contact with children’s mental health services has more than doubled since 2020. No trend data was found for cancer or renal demand.',
@@ -1466,7 +1941,7 @@ const starterQuestions=[
     ev('The number of children and young people in contact with NHS mental health services has more than doubled since January 2020. Over 1 million were in contact in 2024/25.','British Medical Association','Jul 2026','https://www.bma.org.uk/advice-and-support/nhs-delivery-and-workforce/pressures/children-and-young-people-s-mental-health-services-in-england')],
    parts:[['Diabetes',true],['Obesity as a cardio-metabolic risk',true],['Children’s mental health',true],['Cancer',false],['Renal',false]],
    gap:'This scan has no incidence or demand trend for cancer or renal disease.',
-   links:[[9,'Trained lay workers reduced symptoms of common mental disorders. The trial was not limited to children.'],[12,'Community blood pressure care is a model for cardio-metabolic risk.']],watch:[]},
+   links:[[9,"The SUMMIT trial examined ways to meet demand for perinatal mental health care."],[12,"A blood pressure trial also measured long-term cognitive outcomes."],[10,"Infant RSV prevention could change seasonal demand for beds."],[20,"Regional trends can mask local gaps in immunity."]],watch:[]},
   {id:'demographics',theme:'Demographics & deprivation',symbol:'home',
    title:'What demographic, migration, or deprivation trends are changing urban patient needs and health-outcome gaps?',
    thesis:'Deprivation is the strongest signal. People in England’s most deprived areas can expect around 20 fewer years in good health than those in the least deprived. London is diverse and ageing rapidly, and migrant women in south London face higher risks in pregnancy.',
@@ -1476,7 +1951,7 @@ const starterQuestions=[
     ev('Pregnant migrants had a higher risk of life-threatening complications: 28% higher with access to free care and 49% higher without it. Records came from south London trusts, 2018–2023.','King’s College London','May 2026','https://www.kcl.ac.uk/news/pregnant-migrants-at-higher-risk-of-severe-life-threatening-conditions-and-ill-babies')],
    parts:[['Demographic change',true],['Migration',true],['Deprivation',true]],
    gap:'Evidence was found for each part. The migration evidence covers maternity care only.',
-   links:[[4,'Japan plans housing, care and daily support together for an ageing population.'],[14,'Sustained neighbourhood teams were linked to lower cardiovascular mortality.']],watch:[]},
+   links:[[4,"Japan’s census offers a comparison for areas with an ageing population."],[12,"Dementia prevention could change long-term demand for care."],[17,"Neighbourhood investment raises questions about which communities gain access."]],watch:[]},
   {id:'workforce',theme:'Workforce readiness',symbol:'people',
    title:'How are training reforms, AI literacy, or shifting career expectations affecting healthcare workforce readiness?',
    thesis:'National plans rely on AI skills and training reform, but unions and professional bodies dispute how quickly this will help. They warn that the workforce plan overstates AI’s near-term gains. No source measured how ready staff actually are.',
@@ -1485,7 +1960,7 @@ const starterQuestions=[
     ev('The 10 Year Health Plan includes 1,000 specialty training posts, priority for UK graduates and a review of medical training.','Policy Connect','2025','https://policyconnect.org.uk/blog/10-year-health-plan-big-promises-education-and-workforce-planning-even-bigger-questions/')],
    parts:[['Training reforms',true],['Staff views on AI',true],['Measured AI literacy',false],['Career expectations',false]],
    gap:'No data was found on staff AI skills or changing career expectations. Publication of the final 10 Year Workforce Plan was not confirmed.',
-   links:[[9,'Lay workers delivered effective support when training and supervision were funded.'],[11,'AI support changes how specialists’ reading time is used.']],watch:[]},
+   links:[[9,"Trained non-specialists met the trial threshold for perinatal therapy."],[11,"AI support changes how specialists use reading time."],[18,"Checking AI drafts creates a new task for staff."],[14,"Community workers supported remote consultations at home."]],watch:[]},
   {id:'trust',theme:'Trust & controversy',symbol:'shield',
    title:'Which controversies, staff reactions, or community actions are shifting trust in AI, health data, or prevention?',
    thesis:'The main controversy is the NHS Federated Data Platform and its supplier, Palantir. The National Data Guardian reports rising opt-outs from data sharing and reluctance among some local organisations. Staff bodies are also questioning reliance on AI.',
@@ -1495,7 +1970,7 @@ const starterQuestions=[
     ev('The public is split on AI in clinical decisions: 37% support it and 38% oppose it.','King’s College London','May 2026','https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds')],
    parts:[['Trust in health data',true],['Trust in AI',true],['Patient opt-outs',true],['Trust in prevention',false]],
    gap:'No source was found on trust in prevention, such as vaccination or screening.',
-   links:[[6,'Finland teaches people to assess claims from an early age.']],watch:[]},
+   links:[[6,"People using chatbots did no better than controls in simulated decisions."],[20,"Vaccination gaps warrant local investigation of access and trust."],[22,"The loss of pathology data raises questions about confidence in shared suppliers."]],watch:[]},
   {id:'new-technology',theme:'Emerging technologies',symbol:'radar',
    title:'What new diagnostic, therapeutic, or digital technologies are emerging for earlier detection, prevention, or leaner care?',
    thesis:'AI-supported breast screening has the strongest evidence here: a randomised trial found higher sensitivity with no loss of specificity. A multi-cancer blood test was less conclusive. It missed its main goal in a large NHS trial, despite fewer stage IV cancers.',
@@ -1503,7 +1978,7 @@ const starterQuestions=[
     ev('The NHS-Galleri trial of over 142,000 adults did not significantly reduce late-stage (III or IV) cancers, its main goal. Fewer stage IV cancers were seen. Any effect on survival is not yet known.','The ASCO Post','Jun 2026','https://ascopost.com/articles/2026/06-june/annual-galleri-screening-reduced-stage-iv-cancer-diagnoses-but-missed-primary-endpoint-in-first-randomized-mced-trial/')],
    parts:[['Diagnostics',true],['Digital technologies',true],['New therapeutics',false]],
    gap:'No source on new treatments is included in this scan.',
-   links:[[11,'AI support raised screening sensitivity to 80.5%, from 73.8%, in a randomised trial.'],[15,'Home sampling raised HPV testing to 86%, from 20%.'],[13,'Live video helped dispatchers reserve urgent crews, at a small cost in time.']],watch:[]},
+   links:[[11,"AI support raised screening sensitivity from 73.8% to 80.5% in a trial."],[15,"Adding a mailed kit to a phone reminder raised participation from 17.4% to 41.1%."],[13,"Live video changed dispatch decisions and took more time."],[21,"Robotic bronchoscopy is undergoing NHS evaluation."]],watch:[]},
   {id:'outside-disruption',theme:'Outside disruptors',symbol:'split',
    title:'Which non-healthcare technologies or outside business models could disrupt traditional inpatient, outpatient, or preventive care?',
    thesis:'Drone logistics and retail-led primary care are the clearest examples. Drones are already carrying NHS samples in London. Retail is mixed: Amazon is expanding in the US while Walgreens has pulled back, so scale alone does not guarantee success.',
@@ -1512,7 +1987,7 @@ const starterQuestions=[
     ev('The first phase of London’s NHS drone network delivered more than 6,000 patient samples. A south west London route was planned for spring 2026.','Digital Health','Jan 2026','https://www.digitalhealth.net/2026/01/nhs-drone-delivery-network-to-expand-across-south-west-london/',false)],
    parts:[['Non-healthcare technologies',true],['Outside business models',true],['Effect on inpatient care',false]],
    gap:'No source shows an outside entrant replacing inpatient care. Whether the south west London drone route has started was not confirmed.',
-   links:[[8,'Drone delivery was linked to 67% fewer expired blood units in Rwanda.'],[12,'A trusted high-street setting became a place for clinical care.']],watch:[]},
+   links:[[8,"Drone delivery was linked to 67% fewer expired blood units in Rwanda."],[3,"Retiring telecoms infrastructure can interrupt medical alarms."],[22,"An external laboratory failure delayed NHS appointments."]],watch:[]},
   {id:'records',theme:'Records & interoperability',symbol:'link',
    title:'How are unified patient records, interoperability standards, or cloud infrastructure shifts changing cross-organisational care delivery?',
    thesis:'England is legislating for a single patient record, starting with maternity and frailty. Change is planned rather than delivered: patients are due to see a core record in the NHS App from 2028. No evidence of its effect on care was found yet.',
@@ -1520,7 +1995,7 @@ const starterQuestions=[
     ev('The Health Bill creates the legal framework for a single patient record across GPs, hospitals and social care. By March 2027, clinicians should have improved access to records for at least 80% of patients. From 2028, patients should see core data in the NHS App.','DHSC · Single patient record fact sheet','2026','https://www.gov.uk/government/publications/health-bill-single-patient-record-fact-sheet/health-bill-single-patient-record-fact-sheet')],
    parts:[['Unified patient records',true],['Interoperability rules',true],['Cloud infrastructure',false],['Measured effect on care',false]],
    gap:'No source was found on cloud infrastructure, or on measured results from joined-up records.',
-   links:[[5,'The EU timetable sets cross-border exchange of patient summaries for 2029.']],watch:[]},
+   links:[[5,"The EU timetable sets cross-border exchange of patient summaries for 2029."],[18,"Drafted notes need clinical checks before they enter shared records."],[22,"Shared diagnostic systems also need arrangements for outages."]],watch:[]},
   {id:'consumer-ai',theme:'Consumer AI & platforms',symbol:'questions',
    title:'How are consumer AI tools, digital platforms, or social-media trends changing patient expectations and care-seeking?',
    thesis:'AI chatbots are already replacing some contact with the NHS. One in seven UK adults say they have used one for health advice instead of contacting a GP or other NHS service. Some then decided not to seek care at all.',
@@ -1530,7 +2005,7 @@ const starterQuestions=[
     ev('One in four UK patients use AI and social media for health information.','Digital Health','Nov 2025','https://www.digitalhealth.net/2025/11/one-in-four-uk-patients-using-ai-and-social-media-for-health-info/',false)],
    parts:[['Consumer AI tools',true],['Social media',true],['Care-seeking',true],['Patient expectations',false]],
    gap:'The surveys measure what people do. No source measured how their expectations of the NHS have changed.',
-   links:[[6,'Media literacy teaching could help people judge health claims.']],watch:[]},
+   links:[[6,"A controlled trial tested whether people could use chatbot answers to make better decisions."],[19,"Online GP requests offer a route for patients to act on information from other platforms."]],watch:[]},
   {id:'climate',theme:'Climate & Net Zero',symbol:'sun',
    title:'How are extreme weather, climate risks, or Net Zero supplier rules affecting hospital resilience and procurement?',
    thesis:'Floods are already closing NHS services, and supplier rules tighten from April 2027. Suppliers will need carbon reduction plans covering all their emissions. How this will affect prices or the choice of suppliers was not found.',
@@ -1539,7 +2014,7 @@ const starterQuestions=[
     ev('New carbon reduction plan requirements apply to NHS procurement from 1 April 2027, replacing the previous guidance.','NHS England','2026','https://www.england.nhs.uk/long-read/2027-nhs-carbon-reduction-plan-requirements-for-the-procurement-of-nhs-goods-services-and-works/',false)],
    parts:[['Extreme weather and hospitals',true],['Net Zero supplier rules',true],['Effect on price or supplier choice',false]],
    gap:'No source measured the effect of the supplier rules on cost, competition or smaller suppliers. A 2025/26 national count of overheating incidents was not found.',
-   links:[[2,'A hurricane at one plant caused shortages of IV fluids.'],[0,'WHO/Europe guidance links heat warnings to planned action by health services.'],[10,'Ahmedabad’s heat plan was linked to fewer deaths, with wide uncertainty.']],watch:[]},
+   links:[[2,"A hurricane at one plant caused shortages of IV fluids."],[0,"WHO guidance links heat warnings to planned action by health services."]],watch:[]},
   {id:'regulation',theme:'Regulation & sandboxes',symbol:'note',
    title:'How are AI, medical-device, and data-governance rules, or sandboxes, accelerating or delaying routes to adoption?',
    thesis:'UK policy is moving towards faster, supervised routes for AI. The government accepted all 44 recommendations of a national commission, and the MHRA sandbox is expanding. Most changes are still to come, so there is no evidence yet that adoption is quicker.',
@@ -1548,7 +2023,7 @@ const starterQuestions=[
     ev('The AI Airlock sandbox received £3.6 million over three years (2026–2029).','MHRA','Apr 2026','https://www.gov.uk/government/news/mhra-expands-ai-airlock-programme-with-a-36-million-funding-boost-over-three-years')],
    parts:[['AI and medical-device rules',true],['Sandboxes',true],['Data-governance rules',true],['Measured time to adoption',false]],
    gap:'No source measured whether these rules have shortened or lengthened the time to adoption.',
-   links:[[5,'The European Health Data Space sets a legal timetable for data exchange.']],watch:[]},
+   links:[[5,"The European Health Data Space sets a legal timetable for data exchange."],[6,"Testing users alongside models can reveal safety gaps."],[18,"Clinical sign-off and recording consent matter as note-taking tools spread."]],watch:[]},
   {id:'scaling',theme:'Scaling & decommissioning',symbol:'matrix',
    title:'Which innovations are scaling, or being decommissioned, based on real-world clinical, workflow, or safety evidence in peer health systems?',
    thesis:'AI note-taking tools and AI-supported screening are scaling, with stronger clinical evidence for screening. Virtual wards are mixed, with some areas cutting capacity. No innovation was found that had been formally decommissioned because of evidence.',
@@ -1557,7 +2032,7 @@ const starterQuestions=[
     ev('North West London cut virtual ward capacity from 588 beds in December 2023 to 431 in May 2024.','Digital Health','Jul 2024','https://www.digitalhealth.net/?p=178743',false)],
    parts:[['Innovations scaling',true],['Clinical evidence',true],['Workflow evidence',true],['Formal decommissioning',false]],
    gap:'No formal decommissioning decision was found. Organisations rarely publish these, so ask peer systems directly.',
-   links:[[11,'A randomised trial supports AI as a second reader in breast screening.'],[1,'Singapore reported around 185 hospital-at-home beds in December 2024.'],[13,'Video dispatch reduced the most urgent dispatches but took longer.']],watch:[]}
+   links:[[11,"A randomised trial measured outcomes between breast screening rounds."],[1,"Singapore reported around 185 hospital-at-home beds in December 2024."],[13,"Video dispatch reduced the most urgent dispatches but took longer."],[18,"Four London trusts can compare the net time saved after checking notes."],[10,"A regional before-and-after study needs validation before NHS capacity planning."]],watch:[]}
 ];
 const questionKey='uclp.radar.questions.v2';
 const qStorage=readQuestions();
@@ -1616,7 +2091,7 @@ function plotQuestion(view,id,signal=null){
 }
 function routeQuestion(parts){
   qFilter=null;
-  const showQuestions=parts[0]==='questions'||parts[0]==='matrix';
+  const showQuestions=['questions','question-list','matrix'].includes(parts[0]);
   $('qApp').hidden=!showQuestions;
   document.querySelector('.workspace').hidden=showQuestions;
   document.querySelector('.filters').hidden=showQuestions;
@@ -1635,7 +2110,7 @@ function routeQuestion(parts){
   document.querySelectorAll('[data-mode]').forEach(a=>a.setAttribute('aria-current',a.dataset.mode===mode?'page':'false'));
   document.title='Board questions · UCLPartners';
   $('title').textContent='Board questions';
-  $('subtitle').textContent='What we know so far, where it comes from and what is still missing.';
+  $('subtitle').textContent='Explore the trends shaping the NHS and the evidence behind each question.';
   $('context').textContent='Answers are drafts based on the sources shown, December 2026. Edits stay in this browser.';
   renderQuestions();
   return true;
@@ -1647,14 +2122,71 @@ function showQuestionScope(){
   $('questionScope').innerHTML=`${icon('questions',18)}<button class="textbtn" data-qid="${q.id}">${esc(q.title)}</button>
     <button class="icon" data-qa="unfilter" aria-label="Remove question filter" title="Remove question filter">${icon('x',16)}</button>`;
 }
+function miniRadar(q){
+  const links=new Set(linked(q,qForce).map(([i])=>i));
+  const points=signals.map(s=>{
+    const x=(s.topic%2?1:-1)*79*Math.sqrt(s.radius**2-s.offset**2);
+    const y=(s.topic<2?-1:1)*79*s.offset;
+    const colour=colours[s.outlook];
+    return links.has(s.i)
+      ?`<circle cx="${x}" cy="${y}" r="8.6" fill="${colour}" opacity=".13"/><circle cx="${x}" cy="${y}" r="4.2" fill="${colour}"/>`
+      :`<circle cx="${x}" cy="${y}" r="2" fill="#9c8abe" opacity=".56"/>`;
+  }).join('');
+  return `<button class="miniRadar" data-plot="radar" title="See linked signals on the radar" aria-label="See linked signals on the radar"><svg viewBox="-94 -94 188 188" aria-hidden="true">
+    <circle r="87" fill="none" stroke="#9d76ce" stroke-dasharray="1 5" stroke-width="3"/>
+    ${[79,52.66,26.33].map(r=>`<circle class="guideRing" r="${r}" fill="#b087ff" fill-opacity=".035" stroke="#76599b"/>`).join('')}
+    <path d="M-81 0H81M0-81V81" stroke="#8b74a7" stroke-width=".8" stroke-dasharray="3 4"/>
+    <circle r="3" fill="#b295da"/>${points}</svg></button>`;
+}
+
+// Stable IDs keep saved edits and direct question links independent of display order.
+const macroTrends=[
+  {id:'policy',name:'NHS reform & funding',symbol:'compass',topics:{reform:'Commissioning',payment:'Payment models',investment:'Investment'}},
+  {id:'health',name:'Population health & equity',symbol:'access',topics:{demographics:'Demographics','clinical-demand':'Changing demand','living-costs':'Living costs'}},
+  {id:'work',name:'Workforce & innovation',symbol:'people',topics:{workforce:'Workforce readiness','new-technology':'Emerging technology',scaling:'Scaling up'}},
+  {id:'digital',name:'Digital trust & access',symbol:'shield',topics:{trust:'Public trust','consumer-ai':'Consumer AI',records:'Patient records',regulation:'Regulation'}},
+  {id:'global',name:'Geopolitics & supply',symbol:'supply',topics:{geopolitics:'Trade & security','outside-disruption':'Outside disruptors'}},
+  {id:'climate',name:'Climate resilience',symbol:'sun',topics:{climate:'Climate & net zero'}},
+  {id:'other',name:'Other board priorities',symbol:'questions',topics:{}}
+];
+function trendOf(q){
+  return macroTrends.find(t=>t.id===q.trend)||macroTrends.find(t=>Object.hasOwn(t.topics,q.id))||macroTrends.at(-1);
+}
+function topicName(q){
+  const original=starterQuestions.find(item=>item.id===q.id);
+  return original?.theme===q.theme&&trendOf(q).topics[q.id]||q.theme;
+}
+function trendGroups(){
+  return macroTrends.map(t=>{
+    const ids=Object.keys(t.topics);
+    const rank=q=>ids.includes(q.id)?ids.indexOf(q.id):ids.length;
+    const items=questions.filter(q=>trendOf(q)===t).sort((a,b)=>rank(a)-rank(b));
+    const count=new Set(items.flatMap(q=>q.links.map(([i])=>i))).size;
+    return {...t,items,count};
+  }).filter(t=>t.items.length);
+}
+function questionDirectory(){
+  return `<div class="qDirectory">
+    <div class="directoryHead" aria-hidden="true"><span>Macro trend</span><span>Board question</span><span>Signals</span></div>
+    ${trendGroups().map(t=>`<section class="directoryGroup" aria-labelledby="trend-${t.id}">
+      <h2 id="trend-${t.id}">${icon(t.symbol,20)}<span>${esc(t.name)}</span></h2>
+      <ul>${t.items.map(q=>`<li><a href="#questions/${q.id}">
+        <span>${esc(q.title)}</span>
+        <span class="directoryCount" aria-label="${countLabel(q.links.length,'linked signal')}">${icon('radar',15)}${q.links.length}</span>
+        ${icon('right',15)}</a></li>`).join('')}</ul>
+    </section>`).join('')}
+  </div>`;
+}
 function renderQuestions(){
-  const matrix=location.hash==='#matrix';
+  const matrix=location.hash==='#matrix',listView=location.hash==='#question-list';
   const previousScroll=document.querySelector('.questionList')?.scrollTop||0;
-  $('qControls').innerHTML=`<div class="segmented">
-    <button data-qa="explore" aria-pressed="${!matrix}">${icon('questions',16)}Questions</button>
+  if(listView)$('subtitle').textContent=countLabel(questions.length,'question')+' across '+countLabel(trendGroups().length,'macro trend')+'. Select a question to open its evidence.';
+  $('qControls').innerHTML=`<div class="segmented" role="group" aria-label="Question views">
+    <button data-qa="explore" aria-pressed="${!matrix&&!listView}">${icon('compass',16)}Explore</button>
+    <button data-qa="list" aria-pressed="${listView}">${icon('list',16)}List</button>
     <button data-qa="matrix" aria-pressed="${matrix}">${icon('matrix',16)}Force matrix</button>
     </div><button class="secondary" data-qa="new">${icon('plus',17)}New question</button>`;
-  $('qApp').innerHTML=matrix?forceMatrix():questionPage(currentQuestion());
+  $('qApp').innerHTML=matrix?forceMatrix():listView?questionDirectory():questionPage(currentQuestion());
   if(matrix)document.querySelector('.matrixScroll').scrollLeft=matrixOffset;
   if($('qSelect')){
     $('qSelect').onchange=e=>openQuestion(e.target.value);
@@ -1681,26 +2213,36 @@ const coverageTag=q=>{const c=coverage(q);return `<span class="qStatus" data-lev
 function questionPage(q){
   const included=qSaved.includes(q.id),rows=linked(q,qForce),evidence=evidenceOf(q),parts=partsOf(q),note=qNotes[q.id];
   const missing=parts.filter(([,ok])=>!ok);
+
+  const groups=trendGroups(),active=groups.find(t=>t.id===trendOf(q).id);
+  const exemplars=rows.filter(([i])=>signals[i].result).length;
   return `<div class="qLayout">
-    <aside class="questionList" aria-label="Board questions">
-      <div class="qListTitle"><h2>Questions</h2><span class="total">${questions.length}</span></div>
-      ${questions.map((item,n)=>`<button class="topicBtn" data-qid="${item.id}" aria-current="${q.id===item.id}">
-        <span class="qNum">${n+1}</span><span><b>${esc(item.title)}</b>${coverageTag(item)}</span></button>`).join('')}
+    <aside class="questionList" aria-label="Macro trends">
+      <div class="qListTitle"><h2>Macro trends</h2><span class="total">${groups.length}</span></div>
+      ${groups.map(t=>`<button class="topicBtn" data-qid="${t===active?q.id:t.items[0].id}" aria-current="${t===active}">
+        ${icon(t.symbol,22)}<span><b>${esc(t.name)}</b><small>${countLabel(t.items.length,'question')} · ${countLabel(t.count,'signal')}</small></span>${icon('right',16)}</button>`).join('')}
     </aside>
-    <label id="qMobile" class="dropdown"><span>Question ${questions.indexOf(q)+1} of ${questions.length}: ${esc(q.theme)}</span>${icon('down',15)}
-      <select id="qSelect" aria-label="Choose a board question">${questions.map((item,n)=>`<option value="${item.id}" ${q.id===item.id?'selected':''}>${n+1}. ${esc(item.title)}</option>`).join('')}</select>
+    <label id="qMobile" class="dropdown">${icon(active.symbol,20)}<span>${esc(active.name)}</span>${icon('down',15)}
+      <select id="qSelect" aria-label="Choose a question by macro trend">${groups.map(t=>`<optgroup label="${esc(t.name)}">${t.items.map(item=>`<option value="${item.id}" ${item.id===q.id?'selected':''}>${esc(topicName(item))}</option>`).join('')}</optgroup>`).join('')}</select>
     </label>
     <section class="qPanel" aria-label="Answer and evidence">
-      <div class="qHero"><div>
+      <div class="trendTopics" role="group" aria-label="Questions about ${esc(active.name)}">
+        ${active.items.map(item=>`<button data-qid="${item.id}" title="${esc(item.title)}" aria-current="${item.id===q.id}" aria-label="${esc(topicName(item))}. ${esc(item.title)}">${esc(topicName(item))}</button>`).join('')}
+      </div>
+      <div class="qHero ${rows.length?'hasPlot':''}"><div>
         <h2>${esc(q.title)}</h2>
         <div class="qHeroActions">
           <button class="secondary" data-qa="save" aria-pressed="${included}">${icon(included?'check':'bookmark',16)}${included?'In board brief':'Add to brief'}</button>
           <button class="textbtn" data-qa="edit">${icon('pencil',15)}Edit question</button>
           <button class="textbtn" data-qa="note">${icon('note',16)}${note?'Edit note':'Add note'}</button>
         </div>
-      </div></div>
+      </div>
+      ${rows.length?`<div class="qGraphic">${miniRadar(q)}<div class="qJump">
+        <button data-plot="radar" aria-label="Open ${countLabel(rows.length,'signal')} on radar">${icon('radar',16)}Radar (${rows.length}) ${icon('arrow',12)}</button>
+        ${exemplars?`<button data-plot="globe" aria-label="Open ${countLabel(exemplars,'exemplar')} on globe">${icon('globe',16)}Globe (${exemplars}) ${icon('arrow',12)}</button>`:''}
+      </div></div>`:''}</div>
       <div class="qPane">
-        <section class="qSection"><h3>Answer so far</h3>
+        <section class="qSection"><div class="answerHead"><h3>Answer so far</h3>${coverageTag(q)}</div>
           ${q.thesis?`<p class="qAnswer">${esc(q.thesis)}</p>`:'<p class="qNone">No answer yet. No evidence has been added to this question.</p>'}
           ${parts.length?`<ul class="qParts" aria-label="Evidence by part of the question">${parts.map(([label,ok])=>`<li data-found="${ok}">${icon(ok?'check':'x',15)}<span>${esc(label)}${ok?'':' <em>No data found</em>'}</span></li>`).join('')}</ul>`:''}
         </section>
@@ -1713,7 +2255,7 @@ function questionPage(q){
         <section class="qSection" id="qCases"><h3>Related cases from the signal radar</h3>
           ${q.links.length||qForce>=0?linkedRows(q,rows)+(rows.length?`<div class="qJump"><button class="textbtn" data-plot="radar">${icon('radar',16)}Show on radar</button>
             ${rows.some(([i])=>signals[i].result)?`<button class="textbtn" data-plot="globe">${icon('globe',16)}Show on globe</button>`:''}</div>`:'')
-          :'<p class="qNone">None of the 16 cases on the radar relates to this question.</p>'}
+          :'<p class="qNone">None of the 24 cases on the radar relates to this question.</p>'}
         </section>
         ${q.gap||missing.length?`<section class="qSection qGap"><h3>What we could not find</h3><p>${esc(q.gap||missing.map(([label])=>label).join(', '))}</p></section>`:''}
         ${q.opportunity||q.risk?`<section class="qSection">${q.opportunity?`<h3>What could go right?</h3><p>${esc(q.opportunity)}</p>`:''}${q.risk?`<h3>What could go wrong?</h3><p>${esc(q.risk)}</p>`:''}</section>`:''}
@@ -1758,6 +2300,9 @@ const resourceGroups=[
   ['news','Broader news (optional)','Lowest evidentiary weight. Useful for public debate.']
 ];
 const resources=[
+  {id:'japan-census',group:'international',name:'Statistics Bureau of Japan',url:'https://www.stat.go.jp/english/info/news/',
+   about:'Population census releases and household trends for comparison with ageing neighbourhoods.',tags:['Demographics','International systems'],
+   freq:'quarterly',how:'Review the English news bulletin for updated population and household figures.',match:['www.stat.go.jp/']},
   {id:'govuk',group:'policy',name:'GOV.UK: DHSC and DSIT',url:'https://www.gov.uk/search/all?organisations[]=department-of-health-and-social-care&order=updated-newest',
    about:'Government policy, bills, consultations and announcements on health, social care, science and technology.',tags:['Policy','Commissioning','Funding','Health data'],
    freq:'weekly',how:'GOV.UK Search API, filtered by department and newest first. The government describes it as unsupported, so it may change without notice.',match:['www.gov.uk/']},
@@ -2015,7 +2560,7 @@ function showResources(target){
   document.title='Resources · UCLPartners';
   $('title').textContent='Resources';
   $('subtitle').textContent='Every source behind this scan, and others worth following.';
-  $('context').textContent='Check frequencies are suggestions. Links last tested December 2026.';
+  $('context').textContent='Check frequencies are suggestions. Open a source to check its latest release.';
   rTarget=resources.some(r=>r.id===target)?target:null;
   if(rTarget)Object.assign(rFilter,{text:'',group:'',tag:'',freq:'',used:''});
   const tags=[...new Set(resources.flatMap(r=>r.tags))].sort();
@@ -2140,6 +2685,7 @@ function editQuestion(isNew){
   const existing=new Map(q.links);
   const items=[...new Set([...existing.keys(),...order])];
   const form=`<form class="qForm" id="qEditor">
+    <label>Macro trend<select name="trend">${macroTrends.map(t=>`<option value="${t.id}" ${t===trendOf(isNew?currentQuestion():q)?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
     <label>Short topic<input name="theme" required maxlength="45" placeholder="For example, housing and health" value="${esc(q.theme)}"></label>
     ${editorField('Board question','title',q.title,240,true)}
     ${editorField('Answer so far (optional)','thesis',q.thesis,700)}
@@ -2192,7 +2738,7 @@ function editQuestion(isNew){
       editor.elements.theme.setCustomValidity('Choose a distinct short topic.');
       editor.elements.theme.reportValidity();return;
     }
-    const updated={...q,id:q.id||'custom-'+Date.now(),theme:field('theme'),title:field('title'),thesis:field('thesis'),
+    const updated={...q,id:q.id||'custom-'+Date.now(),trend:field('trend'),theme:field('theme'),title:field('title'),thesis:field('thesis'),
       links:values.getAll('signal').map(i=>[Number(i),field('reason'+i)]),
       opportunity:field('opportunity'),risk:field('risk'),gap:field('gap'),
       watch:field('watch').split('\n').map(s=>s.trim()).filter(Boolean)};
@@ -2230,6 +2776,12 @@ function toggleQuestion(id){
   notify(add?'Question added to board brief':'Question removed from board brief');
 }
 function bindQuestions(){
+  $('qApp').addEventListener('click',e=>{
+    const row=e.target.closest('.directoryGroup a');
+    if(!row||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    goTo(row.hash.slice(1));
+  });
   document.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if(!button)return;
@@ -2247,6 +2799,7 @@ function bindQuestions(){
       case 'edit':editQuestion(false);break;
       case 'save':toggleQuestion(currentId);break;
       case 'note':editNote();break;
+      case 'list':goTo('question-list');break;
       case 'matrix':goTo('matrix');break;
       case 'explore':openQuestion(currentId);break;
       case 'cancel':$('sheet').close();break;
@@ -2319,7 +2872,7 @@ $('sheetBody').addEventListener('change',event=>{
 });
 function guide(){
   openSheet('How to read the scan',`<div class="prose">
-    <h3>Explore board questions</h3><p>Choose a question on the left. The right side shows a draft answer, the sources behind it, related cases from the radar and what could not be found. A cross marks a part of the question with no data. “Search extract only” means the source page itself was not opened, so confirm it before relying on it. The force matrix counts radar cases only.</p>
+    <h3>Explore board questions</h3><p>Choose List to scan all questions by macro trend. In Explore, select a trend and then a topic above the question. Each trend counts distinct signals across its questions. The mini radar opens the signals linked to the selected question. The panel shows a draft answer, the sources behind it, related cases from the radar and what could not be found. A cross marks a part of the question with no data. “Search extract only” means the source page itself was not opened, so confirm it before relying on it. The force matrix counts radar cases only.</p>
     <p>Edit the questions or create your own. Choose the linked signals and explain each connection. Save a note with an action, owner and review date. Adding a question to the brief includes its evidence summary and note. Bookmark individual signals for full case details.</p>
     <h3>Trace a source</h3><p>Resources lists every source behind the scan, plus others worth following. Filter by topic, see where each source is used and how often to check it for updates.</p>
     <h3>Read the radar</h3><p>Choose a theme on the radar by opening one of its signals. The closer a marker is to the NHS at the centre, the sooner its effects could be felt locally. Each ring represents a planning horizon of 0–2, 2–5 or 5+ years from the December 2026 scan.</p>
@@ -2333,7 +2886,7 @@ function guide(){
 }
 function method(){
   openSheet('Evidence and method',`<div class="prose">
-    <h3>What the scanner covers</h3><p>This December 2026 prototype contains 16 curated cases on the radar, plus published sources listed under each board question. The question sources come from a short web search, not a systematic review. The date on a case is the source date, programme period or milestone. Open its source to check the population, comparison and results. This collection is static.</p>
+    <h3>What the scanner covers</h3><p>This December 2026 prototype contains 24 curated cases on the radar, including 20 with sources or milestones from 2025–26, plus published sources listed under each board question. The question sources come from a short web search, not a systematic review. Each date refers to a publication, update or documented milestone after 2020. Some studies analyse earlier events. Search 2025 or 2026 to filter by that date, or sort by Newest first. Announcements describe plans, not proven benefits. Open its source to check the population, comparison and results. This collection is static.</p>
     <h3>How we chose exemplars</h3><p>Eight examples have a published evaluation, a measured outcome and a specific practice the board could examine. The selection includes trials and observational research. “Best-in-class” is an editorial shortlist. Differences in setting, evidence and outcomes make a global ranking inappropriate.</p>
     <h3>How to interpret a location</h3><p>City-based studies appear at their city. National and multi-site studies use a representative point in the relevant country or region. The evidence panel gives the geographic scope. Pins on the far side appear as the globe turns.</p>
     <h3>What the board should challenge</h3><p>The NHS outlook, time horizon, transfer conditions and monitoring suggestions are editorial judgements. Within each time band, marker spacing keeps labels apart. Horizon estimates concern possible effects at scale in the NHS.</p>
@@ -2348,11 +2901,12 @@ function matches(s){
   if(mode==='radar'&&outlook&&s.outlook!==outlook)return false;
   if($('force').value!==''&&!s.forces.includes(Number($('force').value)))return false;
   if($('time').value!==''&&s.band!==Number($('time').value))return false;
-  const content=[s.title,s.place,s.location,s.label,s.kind,s.source,s.observed,topics[s.topic],...s.forces.map(i=>forces[i])].join(' ').toLowerCase();
-  return $('search').value.toLowerCase().trim().split(/\s+/).every(term=>content.includes(term));
+  const content=[s.date,s.title,s.place,s.location,s.label,s.kind,s.source,s.observed,topics[s.topic],...s.forces.map(i=>forces[i])].join(' ').toLowerCase();
+  return $('search').value.toLowerCase().trim().split(/\s+/).every(term=>/^20\d{2}$/.test(term)?s.date.endsWith(term):content.includes(term));
 }
 function sortRows(){
   const list=order.map(i=>signals[i]).filter(matches);
+  if(sort==='Newest first')list.sort((a,b)=>Date.parse('1 '+b.date)-Date.parse('1 '+a.date));
   if(sort==='Near term first')list.sort((a,b)=>a.band-b.band);
   if(sort==='By location')list.sort((a,b)=>a.place.localeCompare(b.place));
   if(sort==='By outlook')list.sort((a,b)=>a.outlook.localeCompare(b.outlook));
@@ -2454,7 +3008,7 @@ function refresh(preserve=false){
   if(selected!==null&&!filtered.includes(signals[selected]))selected=null;
   $('title').textContent=globe?'Best-in-class examples':'Signal radar';
   $('subtitle').textContent=globe?'Explore international evidence and what could transfer to the NHS.':'What could change the NHS, and how soon?';
-  $('search').placeholder=globe?'Search places':'Search signals';
+  $('search').placeholder=globe?'Place or year':'Signal or year';
   $('forceText').textContent=$('force').value===''?'All 11 forces':forces[Number($('force').value)];
   $('timeText').textContent=$('time').selectedOptions[0].textContent;
   for(const key of ['time','force'])$(key+'Box').classList.toggle('active',$(key).value!=='');
@@ -2463,7 +3017,7 @@ function refresh(preserve=false){
   $('noMatches').hidden=!!filtered.length;
   document.querySelectorAll('[data-mode]').forEach(a=>a.setAttribute('aria-current',a.dataset.mode===mode?'page':'false'));
   document.querySelectorAll('[data-outlook]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.outlook===outlook));
-  $('context').textContent=globe?'National and multi-site pins show a representative location.':'December 2026 scan · NHS horizons and outlooks are estimates for discussion.';
+  $('context').textContent=globe?'National and multi-site pins show a representative location.':'December 2026 · 20 of 24 signals dated 2025–26 · NHS outlooks and horizons are estimates.';
   $('chartFoot').innerHTML=globe?`<span>${icon('drag',15)} Drag to rotate</span><span id="facing"></span>`:`<span>${icon('pointer',16)} Select a signal to explore its NHS impact</span>`;
   if(activeFilters())$('chartFoot').innerHTML+='<button class="textbtn" data-action="clear">Clear filters</button>';
   if(globe){
@@ -2542,9 +3096,8 @@ function showTheme(){
   const next=theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=theme;
   document.querySelector('meta[name=theme-color]').content=theme==='light'?'#ffffff':'#100f16';
-  $('theme').innerHTML=icon(next==='light'?'sun':'moon',18)+`<span>${next==='light'?'Light':'Dark'} mode</span>`;
+  $('theme').setAttribute('aria-checked',String(theme==='dark'));
   $('theme').title=`Switch to ${next} mode`;
-  $('theme').setAttribute('aria-label',$('theme').title);
   drawGlobe();
 }
 $('theme').onclick=()=>{
