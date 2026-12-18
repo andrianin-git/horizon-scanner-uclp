@@ -722,10 +722,6 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
 .questionList .topicBtn[aria-current=true]>svg{color:var(--accent)}
 .topicBtn span{min-width:0}
 .topicBtn small{line-height:1.4}
-.trendTopics{display:flex;flex-wrap:wrap;gap:0 24px;padding:0 28px;border-bottom:1px solid var(--line)}
-.trendTopics button{position:relative;min-height:52px;padding:9px 0;min-width:0;max-width:100%;font-size:14px;line-height:1.35;font-weight:550;color:var(--muted);overflow-wrap:anywhere;text-align:left}
-.trendTopics button:hover,.trendTopics button[aria-current=true]{color:var(--accent)}
-.trendTopics button[aria-current=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
 .qPanel .qHero.hasPlot{grid-template-columns:minmax(0,1fr) 206px}
 .qPanel .qHero h2{font-size:clamp(24px,2vw,31px);line-height:1.19;letter-spacing:-.65px}
 [data-theme=light] .qPanel .qHero{background:radial-gradient(ellipse at 94% 12%,#eee6ff,transparent 72%),#fcfbff}
@@ -745,7 +741,6 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
  .qGraphic .miniRadar{max-width:140px}
  .qGraphic .qJump{gap:4px 10px}
  .qGraphic .qJump button svg:last-child{display:none}
- .trendTopics{padding:0 20px;column-gap:18px}
 }
 @media(min-width:841px) and (max-width:990px){
  .questionList .topicBtn>svg:last-child{display:none}
@@ -754,13 +749,9 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
 @media(max-width:610px){
  .qPanel .qHero.hasPlot{grid-template-columns:minmax(0,1fr)}
  .qPanel .qHero h2{font-size:22px}
- .trendTopics{padding:0 16px;column-gap:16px}
- .trendTopics button{min-height:44px;font-size:13px}
  .qGraphic .qJump{gap:18px}
  .qGraphic .qJump button{min-height:34px}
  .answerHead{display:grid}
- .trendTopics:has(>button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
- .trendTopics button{justify-content:flex-start}
 }
 @media(max-width:355px){
  .brand svg{width:104px}
@@ -771,7 +762,6 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
  #mainNav a{font-size:12px}
  .qPanel .qHero h2{font-size:21px}
  .qHeroActions{gap:8px}
- .trendTopics{padding-inline:12px;column-gap:10px}
  .qLayout .qSection,.qLayout .qPane{overflow-wrap:anywhere}
 }
 
@@ -817,6 +807,41 @@ body:has(#questionScope:not([hidden])) .workspace{height:clamp(575px,calc(100dvh
 }
 @media(max-width:355px){
  .qControls .segmented button,.qControls .secondary{padding-inline:5px;font-size:12px}
+}
+
+/* Show the selected trend and its questions as one branch of the navigation. */
+.questionList .expandedTrend{border:1px solid color-mix(in srgb,var(--accent) 36%,var(--line));background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-radius:12px;margin:4px 0}
+.questionList .expandedTrend .topicBtn{color:var(--accent);padding-bottom:12px;border:none;background:transparent}
+.questionList .expandedTrend .topicBtn>svg:first-child{color:inherit}
+.withinTrend{list-style:none;margin:0;padding:0 7px 7px;display:grid;gap:2px}
+.withinTrend button{display:grid;width:100%;grid-template-columns:22px minmax(0,1fr);align-items:baseline;gap:10px;min-height:44px;text-align:left;font-size:14px;line-height:1.4;font-weight:500;color:var(--muted);padding:10px 10px 10px 6px;border-radius:8px;overflow-wrap:anywhere}
+.questionOrdinal{display:inline-grid;place-items:center;border-radius:50%;width:21px;height:21px;font-size:12px;font-weight:600;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent)}
+.withinTrend button:hover,.stepControls button:enabled:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.withinTrend button[aria-current=true]{background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--accent);font-weight:600}
+.withinTrend button[aria-current=true] .questionOrdinal{background:var(--accent);color:var(--surface);border-color:transparent}
+.questionSteps,.stepContext,.stepControls{display:flex;align-items:center}
+.questionSteps{min-height:59px;justify-content:space-between;padding:9px 24px 9px 28px;gap:12px;border-bottom:1px solid var(--line);font-size:14px}
+.stepContext{gap:12px;flex-wrap:wrap;row-gap:4px;color:var(--muted);font-weight:500}
+.stepContext strong{font-weight:600;color:var(--accent);white-space:nowrap}
+.stepContext span{padding-right:12px;border-right:1px solid var(--line)}
+.stepControls{flex:none;gap:6px}
+.stepControls button{border-radius:8px;border:1px solid var(--line);min-height:35px;gap:4px;padding:0 10px;color:var(--ink);font-size:13px;font-weight:550}
+.qHero h2:focus{outline:none}
+@media(max-width:1150px){
+ .questionSteps{padding-inline:18px}
+ .withinTrend button{gap:7px;font-size:13.5px;padding-inline:3px 6px}
+ .stepContext{display:grid;gap:2px;font-size:13px}
+ .stepContext span{border:none;padding:0}
+}
+@media(max-width:840px){
+ .stepContext span{display:none}
+ .questionSteps{min-height:54px;padding:7px 14px}
+ .stepControls button{min-height:38px;padding-inline:8px}
+}
+@media(max-width:420px){
+ .questionSteps{padding-inline:11px;gap:4px}
+ .stepControls{gap:4px}
+ .stepControls button{padding-inline:6px;gap:2px;font-size:12px}
 }
 </style>
 </head>
@@ -2141,12 +2166,17 @@ function miniRadar(q){
 
 // Stable IDs keep saved edits and direct question links independent of display order.
 const macroTrends=[
-  {id:'policy',name:'NHS reform & funding',symbol:'compass',topics:{reform:'Commissioning',payment:'Payment models',investment:'Investment'}},
-  {id:'health',name:'Population health & equity',symbol:'access',topics:{demographics:'Demographics','clinical-demand':'Changing demand','living-costs':'Living costs'}},
-  {id:'work',name:'Workforce & innovation',symbol:'people',topics:{workforce:'Workforce readiness','new-technology':'Emerging technology',scaling:'Scaling up'}},
-  {id:'digital',name:'Digital trust & access',symbol:'shield',topics:{trust:'Public trust','consumer-ai':'Consumer AI',records:'Patient records',regulation:'Regulation'}},
-  {id:'global',name:'Geopolitics & supply',symbol:'supply',topics:{geopolitics:'Trade & security','outside-disruption':'Outside disruptors'}},
-  {id:'climate',name:'Climate resilience',symbol:'sun',topics:{climate:'Climate & net zero'}},
+  {id:'policy',name:'NHS reform & funding',symbol:'compass',topics:{
+    reform:'Who can commission NHS innovations?',payment:'How can prevention secure long-term funding?',investment:'Where is health-tech investment going?'}},
+  {id:'health',name:'Population health & equity',symbol:'access',topics:{
+    demographics:'Whose health needs are changing?', 'clinical-demand':'What is driving demand for care?', 'living-costs':'How do living costs affect prevention?'}},
+  {id:'work',name:'Workforce & innovation',symbol:'people',topics:{
+    workforce:'Is the workforce ready for change?', 'new-technology':'Which technologies could improve care?',scaling:'What is being scaled up or phased out?'}},
+  {id:'digital',name:'Digital trust & access',symbol:'shield',topics:{
+    trust:'What shapes trust in health services?', 'consumer-ai':'How is AI changing how people seek care?',records:'How do shared records change care?',regulation:'How are new rules affecting adoption?'}},
+  {id:'global',name:'Geopolitics & supply',symbol:'supply',topics:{
+    geopolitics:'How are global tensions affecting health systems?', 'outside-disruption':'What could disrupt care from outside health?'}},
+  {id:'climate',name:'Climate resilience',symbol:'sun',topics:{climate:'How will climate pressures affect hospitals?'}},
   {id:'other',name:'Other board priorities',symbol:'questions',topics:{}}
 ];
 function trendOf(q){
@@ -2154,7 +2184,7 @@ function trendOf(q){
 }
 function topicName(q){
   const original=starterQuestions.find(item=>item.id===q.id);
-  return original?.theme===q.theme&&trendOf(q).topics[q.id]||q.theme;
+  return original?.title===q.title&&trendOf(q).topics[q.id]||q.title;
 }
 function trendGroups(){
   return macroTrends.map(t=>{
@@ -2177,6 +2207,7 @@ function questionDirectory(){
     </section>`).join('')}
   </div>`;
 }
+let questionFocus='';
 function renderQuestions(){
   const matrix=location.hash==='#matrix',listView=location.hash==='#question-list';
   const previousScroll=document.querySelector('.questionList')?.scrollTop||0;
@@ -2189,12 +2220,18 @@ function renderQuestions(){
   $('qApp').innerHTML=matrix?forceMatrix():listView?questionDirectory():questionPage(currentQuestion());
   if(matrix)document.querySelector('.matrixScroll').scrollLeft=matrixOffset;
   if($('qSelect')){
-    $('qSelect').onchange=e=>openQuestion(e.target.value);
+    $('qSelect').onchange=e=>{questionFocus='#qSelect';openQuestion(e.target.value)};
+    if(questionFocus){
+      const next=document.querySelector(questionFocus);
+      (next&&!next.disabled?next:document.querySelector('.qHero h2'))?.focus({preventScroll:true});
+      questionFocus='';
+    }
     const list=document.querySelector('.questionList');
     list.scrollTop=previousScroll;
-    const active=list.querySelector('[aria-current=true]');
+    const active=list.querySelector('.withinTrend [aria-current=true]');
     if(active){
-      const row=active.getBoundingClientRect(),box=list.getBoundingClientRect();
+      const box=list.getBoundingClientRect(),group=active.closest('.expandedTrend').getBoundingClientRect();
+      const row=group.height+22<=box.height?group:active.getBoundingClientRect();
       if(row.bottom>box.bottom)list.scrollTop+=row.bottom-box.bottom+10;
       if(row.top<box.top)list.scrollTop-=box.top-row.top+10;
     }
@@ -2216,21 +2253,36 @@ function questionPage(q){
 
   const groups=trendGroups(),active=groups.find(t=>t.id===trendOf(q).id);
   const exemplars=rows.filter(([i])=>signals[i].result).length;
+  const position=active.items.indexOf(q);
+  function stepButton(direction,label){
+    const item=active.items[position+direction];
+    const description=item?label+' question · '+topicName(item):label+' question';
+    return `<button data-step="${direction}" ${item?`data-qid="${item.id}" title="${esc(description)}"`:'disabled'} aria-label="${esc(description)}">
+      ${direction<0?icon('left',16):''}<span>${label}</span>${direction>0?icon('right',16):''}</button>`;
+  }
   return `<div class="qLayout">
     <aside class="questionList" aria-label="Macro trends">
       <div class="qListTitle"><h2>Macro trends</h2><span class="total">${groups.length}</span></div>
-      ${groups.map(t=>`<button class="topicBtn" data-qid="${t===active?q.id:t.items[0].id}" aria-current="${t===active}">
-        ${icon(t.symbol,22)}<span><b>${esc(t.name)}</b><small>${countLabel(t.items.length,'question')} · ${countLabel(t.count,'signal')}</small></span>${icon('right',16)}</button>`).join('')}
+      ${groups.map(t=>{
+        const summary=`${icon(t.symbol,22)}<span><b>${esc(t.name)}</b><small>${countLabel(t.items.length,'question')} · ${countLabel(t.count,'signal')}</small></span>`;
+        if(t!==active)return `<button class="topicBtn" data-qid="${t.items[0].id}" aria-label="Explore ${esc(t.name)}, ${countLabel(t.items.length,'question')}">${summary}${icon('right',16)}</button>`;
+        return `<div class="expandedTrend"><div class="topicBtn" id="expandedName">${summary}</div>
+          <ol class="withinTrend" aria-labelledby="expandedName">${t.items.map((item,n)=>`
+            <li><button data-qid="${item.id}" aria-current="${item.id===q.id}" title="${esc(item.title)}">
+              <span class="questionOrdinal">${n+1}</span><span>${esc(topicName(item))}</span></button></li>`).join('')}
+          </ol></div>`;
+      }).join('')}
     </aside>
     <label id="qMobile" class="dropdown">${icon(active.symbol,20)}<span>${esc(active.name)}</span>${icon('down',15)}
-      <select id="qSelect" aria-label="Choose a question by macro trend">${groups.map(t=>`<optgroup label="${esc(t.name)}">${t.items.map(item=>`<option value="${item.id}" ${item.id===q.id?'selected':''}>${esc(topicName(item))}</option>`).join('')}</optgroup>`).join('')}</select>
+      <select id="qSelect" aria-label="Choose a question by macro trend">${groups.map(t=>`<optgroup label="${esc(t.name)}">${t.items.map((item,n)=>`<option value="${item.id}" ${item.id===q.id?'selected':''}>${n+1}. ${esc(topicName(item))}</option>`).join('')}</optgroup>`).join('')}</select>
     </label>
     <section class="qPanel" aria-label="Answer and evidence">
-      <div class="trendTopics" role="group" aria-label="Questions about ${esc(active.name)}">
-        ${active.items.map(item=>`<button data-qid="${item.id}" title="${esc(item.title)}" aria-current="${item.id===q.id}" aria-label="${esc(topicName(item))}. ${esc(item.title)}">${esc(topicName(item))}</button>`).join('')}
+      <div class="questionSteps" role="group" aria-label="Questions in ${esc(active.name)}">
+        <div class="stepContext"><span>${esc(active.name)}</span><strong>Question ${position+1} of ${active.items.length}</strong></div>
+        ${active.items.length>1?`<div class="stepControls">${stepButton(-1,'Previous')}${stepButton(1,'Next')}</div>`:''}
       </div>
       <div class="qHero ${rows.length?'hasPlot':''}"><div>
-        <h2>${esc(q.title)}</h2>
+        <h2 aria-live="polite" tabindex="-1">${esc(q.title)}</h2>
         <div class="qHeroActions">
           <button class="secondary" data-qa="save" aria-pressed="${included}">${icon(included?'check':'bookmark',16)}${included?'In board brief':'Add to brief'}</button>
           <button class="textbtn" data-qa="edit">${icon('pencil',15)}Edit question</button>
@@ -2787,6 +2839,8 @@ function bindQuestions(){
     if(!button)return;
     const d=button.dataset;
     if(d.qid){
+      if(button.matches('[data-step]'))questionFocus='[data-step="'+d.step+'"]';
+      if(button.closest('.questionList'))questionFocus='.withinTrend [aria-current=true]';
       const fromMatrix=button.closest('.matrix');
       if(fromMatrix)matrixOffset=fromMatrix.parentNode.scrollLeft;
       openQuestion(d.qid,Number(d.force??-1));return;
@@ -2872,7 +2926,7 @@ $('sheetBody').addEventListener('change',event=>{
 });
 function guide(){
   openSheet('How to read the scan',`<div class="prose">
-    <h3>Explore board questions</h3><p>Choose List to scan all questions by macro trend. In Explore, select a trend and then a topic above the question. Each trend counts distinct signals across its questions. The mini radar opens the signals linked to the selected question. The panel shows a draft answer, the sources behind it, related cases from the radar and what could not be found. A cross marks a part of the question with no data. “Search extract only” means the source page itself was not opened, so confirm it before relying on it. The force matrix counts radar cases only.</p>
+    <h3>Explore board questions</h3><p>Choose List to scan all questions by macro trend. In Explore, choose a macro trend and select a numbered question beneath it. Previous and Next stay inside that trend. On small screens, use the dropdown to jump to any question. Each trend counts distinct signals across its questions. The mini radar opens the signals linked to the selected question. The panel shows a draft answer, the sources behind it, related cases from the radar and what could not be found. A cross marks a part of the question with no data. “Search extract only” means the source page itself was not opened, so confirm it before relying on it. The force matrix counts radar cases only.</p>
     <p>Edit the questions or create your own. Choose the linked signals and explain each connection. Save a note with an action, owner and review date. Adding a question to the brief includes its evidence summary and note. Bookmark individual signals for full case details.</p>
     <h3>Trace a source</h3><p>Resources lists every source behind the scan, plus others worth following. Filter by topic, see where each source is used and how often to check it for updates.</p>
     <h3>Read the radar</h3><p>Choose a theme on the radar by opening one of its signals. The closer a marker is to the NHS at the centre, the sooner its effects could be felt locally. Each ring represents a planning horizon of 0–2, 2–5 or 5+ years from the December 2026 scan.</p>
